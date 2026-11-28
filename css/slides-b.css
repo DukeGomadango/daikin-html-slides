@@ -1,0 +1,146 @@
+/* ===== 2・3・6・7・8・10・11・13枚目 ===== */
+
+/* グラフ共通 */
+.chart-tip {
+  position: absolute; left: 0; top: 0; z-index: 30; pointer-events: none; opacity: 0; transition: opacity .12s;
+  background: #fff; border-radius: 12px; padding: 12px 18px; font-size: 22px; line-height: 1.55; max-width: 560px;
+  box-shadow: 0 8px 24px rgba(11,37,69,.18);
+}
+.chart-tip b { font-size: 25px; }
+.chart-tip .k { color: var(--muted); }
+.ylab, .xlab { font-size: 22px; fill: var(--muted); font-family: inherit; }
+.xlab { fill: var(--ink-2); font-size: 24px; }
+.val { font-size: 26px; font-weight: 700; fill: var(--navy); }
+.toggle { display: flex; gap: 12px; margin-bottom: 18px; }
+.toggle button, .pill {
+  font: inherit; font-size: 22px; font-weight: 700; padding: 8px 24px; border-radius: 999px; cursor: pointer;
+  border: 2px solid var(--blue); background: #fff; color: var(--blue);
+}
+.toggle button[aria-pressed="true"], .pill[aria-pressed="true"] { background: var(--blue); color: #fff; }
+.slide .h2s { font-size: 60px; margin: 10px 0 18px; }
+.chart-slide .copy { position: absolute; left: 120px; top: 90px; }
+.chart-slide .src { font-size: 18px; }
+
+/* 2 ワッフル */
+#s02 .copy { width: 900px; }
+#s02 h2 { font-size: 56px; }
+#s02 .waffle { position: absolute; right: 150px; top: 150px; width: 720px; height: 720px; }
+#s02 .waffle rect { cursor: pointer; }
+#s02 .segs { display: grid; gap: 6px; margin: 8px 0 16px; }
+#s02 .seg {
+  display: grid; grid-template-columns: 26px 1fr 110px 110px; align-items: center; gap: 14px;
+  font-size: 26px; padding: 10px 12px; border-radius: 12px; outline: none;
+}
+#s02 .seg.on, #s02 .seg:focus-visible { background: rgba(0,151,224,.1); }
+#s02 .seg i { width: 26px; height: 26px; border-radius: 6px; }
+#s02 .seg .cells { color: var(--muted); text-align: right; font-size: 22px; }
+#s02 .seg .share { text-align: right; font-weight: 900; font-variant-numeric: tabular-nums; }
+#s02 .metric-note { font-size: 24px; line-height: 1.6; color: var(--ink-2); min-height: 80px; margin-bottom: 18px; }
+
+/* 3 年表の道 */
+#s03 { padding: 0; }
+#s03 .stage { position: absolute; right: 0; top: 0; width: 1240px; height: 1080px; }
+#s03 .copy {
+  position: absolute; left: 0; top: 0; bottom: 0; width: 860px; padding: 80px 60px 100px 120px;
+  background: linear-gradient(90deg, rgba(242,248,255,.97) 78%, rgba(242,248,255,0));
+}
+#s03 h2 { font-size: 48px; margin: 10px 0 22px; }
+#s03 .ev-card { background: #fff; border-radius: 20px; padding: 26px 30px; min-height: 290px; box-shadow: 0 10px 30px rgba(11,37,69,.1); }
+#s03 .ev-card .y { font-size: 64px; font-weight: 900; line-height: 1.05; }
+#s03 .ev-card .t { font-size: 34px; font-weight: 700; margin: 6px 0 10px; }
+#s03 .ev-card p { font-size: 24px; line-height: 1.6; color: var(--ink-2); margin-bottom: 10px; }
+#s03 .eras { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 20px; font-size: 22px; }
+#s03 .eras i { display: inline-block; width: 22px; height: 10px; border-radius: 4px; margin-right: 8px; vertical-align: 3px; }
+#s03 .years { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 12px; }
+#s03 .year {
+  font: inherit; font-size: 20px; font-weight: 700; padding: 4px 14px; border-radius: 999px; cursor: pointer;
+  border: 2px solid var(--c); background: #fff; color: var(--navy);
+}
+#s03 .year[aria-pressed="true"] { background: var(--c); color: #fff; }
+#s03 .nav { display: flex; gap: 10px; }
+#s03 .src { position: absolute; left: 120px; bottom: 76px; width: 640px; font-size: 17px; }
+
+/* 6 切り替え棒グラフ */
+#s06 .copy { width: 1640px; }
+#s06 .copy > :not(h2):not(.kicker) { width: 560px; }
+#s06 .bars { position: absolute; right: 100px; top: 330px; width: 980px; height: 608px; }
+#s06 .bars path { cursor: pointer; }
+#s06 .trend-label { font-size: 26px; font-weight: 700; }
+#s06 .chart-note { font-size: 28px; line-height: 1.6; color: var(--ink-2); min-height: 140px; margin: 6px 0 20px; }
+#s06 .legend { font-size: 22px; color: var(--ink-2); margin-bottom: 18px; }
+#s06 .legend i { display: inline-block; width: 30px; height: 20px; vertical-align: -3px; margin-right: 8px; border: 2px solid var(--blue);
+  background: repeating-linear-gradient(45deg, rgba(0,151,224,.55) 0 4px, #fff 4px 9px); }
+
+/* 7 ブレット */
+#s07 .copy { width: 1600px; }
+#s07 .bullet { position: absolute; left: 120px; top: 400px; width: 1640px; height: 490px; }
+#s07 .rname { font-size: 34px; font-weight: 700; fill: var(--navy); }
+#s07 .tlab { font-size: 24px; font-weight: 700; fill: var(--navy); }
+#s07 .alab { font-size: 28px; font-weight: 900; fill: #fff; }
+#s07 .gaplab { font-size: 24px; font-weight: 700; fill: #a0442a; }
+#s07 .nlab { font-size: 22px; font-weight: 700; }
+#s07 .row { cursor: default; }
+#s07 .lead { font-size: 28px; }
+#s07 .next-toggle { margin-top: 18px; }
+#s07 .src { position: absolute; left: 120px; bottom: 80px; }
+
+/* 8 散布図 */
+#s08 .copy { width: 1640px; }
+#s08 .copy > :not(h2):not(.kicker) { width: 640px; }
+#s08 .scatter { position: absolute; right: 90px; top: 320px; width: 920px; height: 636px; }
+#s08 .dot { cursor: pointer; }
+#s08 .dlab { font-size: 26px; font-weight: 700; fill: var(--navy); }
+#s08 .dlab.ref { fill: var(--muted); font-weight: 500; }
+#s08 .axis-title { font-size: 22px; fill: var(--ink-2); }
+#s08 .lead { font-size: 26px; margin-bottom: 18px; }
+#s08 .key { font-size: 22px; color: var(--ink-2); display: grid; gap: 6px; margin-bottom: 18px; }
+#s08 .key i { display: inline-block; width: 18px; height: 18px; border-radius: 50%; margin-right: 10px; vertical-align: -2px; }
+
+/* 10 アイソタイプと数値タイル */
+#s10 .copy { width: 1680px; }
+#s10 .iso-wrap { position: absolute; left: 120px; top: 380px; width: 760px; }
+#s10 .iso { width: 754px; height: 368px; }
+#s10 .iso-count { font-size: 28px; color: var(--ink-2); margin-bottom: 10px; }
+#s10 .iso-count b { font-size: 80px; font-weight: 900; color: var(--blue); font-variant-numeric: tabular-nums; margin-right: 6px; }
+#s10 .iso-note { font-size: 20px; color: var(--muted); margin-top: 6px; }
+#s10 .tiles { position: absolute; right: 120px; top: 380px; width: 860px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+#s10 .tile { background: #fff; border-radius: 20px; padding: 22px 26px; box-shadow: 0 8px 24px rgba(11,37,69,.08); }
+#s10 .tile .k { font-size: 22px; color: var(--ink-2); }
+#s10 .tile .v { font-size: 64px; font-weight: 900; line-height: 1.15; font-variant-numeric: tabular-nums; }
+#s10 .tile .v small { font-size: 28px; margin-left: 4px; }
+#s10 .tile .n { font-size: 18px; color: var(--muted); }
+#s10 .tile.unknown { background: transparent; border: 3px dashed #c9a497; box-shadow: none; }
+#s10 .tile.unknown .v { font-size: 40px; color: #a0442a; padding: 10px 0; }
+#s10 .src { position: absolute; left: 120px; bottom: 76px; width: 1600px; font-size: 17px; }
+
+/* 11 FUSION30 */
+#s11 .copy { width: 1680px; }
+#s11 .panel-l { position: absolute; left: 120px; top: 360px; width: 760px; }
+#s11 .panel-r { position: absolute; right: 120px; top: 360px; width: 860px; }
+#s11 .ptitle { font-size: 28px; font-weight: 700; margin-bottom: 6px; }
+#s11 .ratio { width: 760px; height: 520px; }
+#s11 .invest { width: 860px; height: 520px; }
+#s11 .invest g, #s11 .ratio rect { cursor: pointer; }
+#s11 .iname { font-size: 24px; fill: var(--ink-2); }
+#s11 .ival { font-size: 34px; font-weight: 900; fill: var(--navy); }
+#s11 .goals { font-size: 24px; color: var(--ink-2); }
+#s11 .goals b { color: var(--navy); }
+#s11 .src { position: absolute; left: 120px; bottom: 76px; width: 1600px; font-size: 17px; }
+
+/* 13 まとめ */
+#s13 { padding: 0; }
+#s13 .stage { position: absolute; right: 0; top: 0; width: 1160px; height: 1080px; }
+#s13 .spots { position: absolute; right: 0; top: 0; width: 1160px; height: 1080px; pointer-events: none; }
+#s13 .spot {
+  position: absolute; left: 0; top: 0; white-space: nowrap; font-size: 22px; font-weight: 700;
+  background: rgba(255,255,255,.92); border-radius: 10px; padding: 4px 14px; box-shadow: 0 4px 14px rgba(11,37,69,.12);
+}
+#s13 .spot small { color: var(--blue); margin-right: 6px; }
+#s13 .copy { position: absolute; left: 120px; top: 90px; width: 820px; }
+#s13 h2 { font-size: 56px; margin: 10px 0 18px; }
+#s13 .lead { font-size: 26px; margin-bottom: 26px; width: 660px; }
+#s13 .qs-title { font-size: 26px; font-weight: 700; margin-bottom: 12px; }
+#s13 .q { background: #fff; border-radius: 16px; padding: 16px 22px; margin-bottom: 12px; font-size: 24px; line-height: 1.5;
+  border-left: 6px solid var(--blue); box-shadow: 0 6px 18px rgba(11,37,69,.08); }
+#s13 .q b { color: var(--blue); margin-right: 8px; }
+#s13 .src { margin-top: 14px; font-size: 17px; }

@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/deck.css">
+<link rel="stylesheet" href="css/slides-b.css">
 <script type="importmap">
 {
   "imports": {
@@ -197,9 +198,41 @@
     </div>
   </section>
 
-  <!-- 2〜13: 構成案(OUTLINE.md)のメッセージを仮置き -->
-  <section class="slide todo" id="s02"><div class="kicker">02</div><h2>ダイキンは、ほぼ「空調だけ」の会社である</h2><div class="placeholder">D3 ワッフル図(準備中)</div></section>
-  <section class="slide todo" id="s03"><div class="kicker">03</div><h2>冷媒とエアコンで育ち、1990年代に空調へ絞り込んだ</h2><div class="placeholder">3D 年表の道(準備中)</div></section>
+  <!-- 2 -->
+  <section class="slide chart-slide" id="s02">
+    <div class="copy">
+      <div class="kicker reveal">02 何の会社か</div>
+      <h2 class="h2s reveal">ダイキンは、<br>ほぼ「空調だけ」の会社である</h2>
+      <div class="toggle interactive reveal">
+        <button data-metric="sales" aria-pressed="true">売上で見る</button>
+        <button data-metric="op" aria-pressed="false">営業利益で見る</button>
+      </div>
+      <div class="segs interactive reveal" role="list">
+        <div class="seg" role="listitem" tabindex="0" data-key="ac"><i style="background:#0097e0"></i><span>空調・冷凍機</span><span class="cells"></span><span class="share"></span></div>
+        <div class="seg" role="listitem" tabindex="0" data-key="chem"><i style="background:#e07b39"></i><span>化学(フッ素樹脂・冷媒ガス)</span><span class="cells"></span><span class="share"></span></div>
+        <div class="seg" role="listitem" tabindex="0" data-key="other"><i style="background:#7a5bc7"></i><span>その他(油機・特機・電子)</span><span class="cells"></span><span class="share"></span></div>
+      </div>
+      <div class="metric-note reveal" aria-live="polite"></div>
+      <div class="src reveal"><span class="tag fact">事実</span>2026年3月期 決算短信のセグメント別売上・営業利益 <span class="tag analysis">分析</span>構成比とマス数(四捨五入)。マスにカーソルを合わせると金額が出ます</div>
+    </div>
+    <svg class="waffle interactive" role="img" aria-label="100マスのうち、売上では92マスが空調・冷凍機、6マスが化学、2マスがその他"></svg>
+  </section>
+  <!-- 3 -->
+  <section class="slide" id="s03">
+    <canvas class="stage interactive" width="1240" height="1080" aria-label="年の看板が並ぶ道の3D。カメラが道を進む"></canvas>
+    <div class="copy">
+      <div class="kicker reveal">03 どう育ったか</div>
+      <h2 class="reveal">冷媒とエアコンで育ち、<br>1990年代に空調へ絞り込んだ</h2>
+      <div class="ev-card reveal" aria-live="polite"></div>
+      <div class="years interactive reveal"></div>
+      <div class="nav interactive reveal">
+        <button class="pill nav-prev">← 前へ</button>
+        <button class="pill nav-next">次へ →</button>
+        <button class="pill nav-all">全体を見る</button>
+      </div>
+    </div>
+    <div class="src reveal">出典: 公式の概要データ、創業100周年のリリース、会社説明会資料、有価証券報告書の沿革、2012年のリリース(事実)。1994年の選択と集中・OYL・2010年の世界1位は企業史の記事(二次情報)</div>
+  </section>
   <!-- 4 -->
   <section class="slide globe-slide" id="s04">
     <div class="globe-host interactive">
@@ -247,9 +280,52 @@
       <div class="src reveal">出典: 2012年のグッドマン買収リリース(事実)、企業史の記事(the-shashi、newswitch、digima ほか)</div>
     </div>
   </section>
-  <section class="slide todo" id="s06"><div class="kicker">06</div><h2>売上は伸び続けているが、利益率は2期連続で下がった</h2><div class="placeholder">D3 切り替え棒グラフ(準備中)</div></section>
-  <section class="slide todo" id="s07"><div class="kicker">07</div><h2>前の計画は、利益率とROEの目標に届かなかった</h2><div class="placeholder">D3 ブレットチャート(準備中)</div></section>
-  <section class="slide todo" id="s08"><div class="kicker">08</div><h2>規模では米国の2社を上回るが、稼ぐ力では及ばない</h2><div class="placeholder">D3 散布図(準備中)</div></section>
+  <!-- 6 -->
+  <section class="slide chart-slide" id="s06">
+    <div class="copy">
+      <div class="kicker reveal">06 業績</div>
+      <h2 class="h2s reveal">売上は伸び続けているが、<br>利益率は2期連続で下がった</h2>
+      <div class="toggle interactive reveal">
+        <button data-metric="sales" aria-pressed="true">売上</button>
+        <button data-metric="op" aria-pressed="false">営業利益</button>
+        <button data-metric="rate" aria-pressed="false">営業利益率</button>
+      </div>
+      <div class="chart-note reveal" aria-live="polite"></div>
+      <div class="legend reveal"><i></i>斜線は会社の予想(実績ではない)</div>
+      <div class="src reveal"><span class="tag fact">事実</span>決算短信(2024〜2026年3月期の実績、2027年3月期の期初予想と2026年11月5日の修正後予想) <span class="tag analysis">分析</span>営業利益率は計算値</div>
+    </div>
+    <svg class="bars interactive" role="img" aria-label="2024年3月期から2027年3月期予想までの売上・営業利益・営業利益率の棒グラフ"></svg>
+  </section>
+  <!-- 7 -->
+  <section class="slide chart-slide" id="s07">
+    <div class="copy">
+      <div class="kicker reveal">07 前の計画の通信簿</div>
+      <h2 class="h2s reveal">前の計画(FUSION25)は、<br>利益率とROEの目標に届かなかった</h2>
+      <div class="lead reveal">縦線が目標、青い棒が最終年度(2025年度)の実績。ROEは、株主のお金でどれだけ利益を出したかの割合。</div>
+      <button class="pill next-toggle interactive reveal" aria-pressed="false">次の計画(FUSION30)の目標を重ねる</button>
+    </div>
+    <svg class="bullet interactive" role="img" aria-label="営業利益率は目標11.0%に対し実績8.3%、ROEは目標12.0%に対し実績9.1%"></svg>
+    <div class="src reveal"><span class="tag news">報道</span>マイナビニュース(2026年5月14日)。FUSION30 の2030年度目標は「12%超」「15%超」</div>
+  </section>
+  <!-- 8 -->
+  <section class="slide chart-slide" id="s08">
+    <div class="copy">
+      <div class="kicker reveal">08 世界のライバルと比べる</div>
+      <h2 class="h2s reveal">規模では米国の2社を上回るが、<br>稼ぐ力では及ばない</h2>
+      <div class="lead reveal">右へ行くほど売上が大きく、上へ行くほど利益率が高い。ダイキンは右にいるが、米国2社より下にいる。</div>
+      <div class="key reveal">
+        <span><i style="background:#0097e0"></i>ダイキン(営業利益)</span>
+        <span><i style="background:#e07b39"></i>米国の空調大手(キヤリア、トレーン)</span>
+        <span><i style="background:#fff;border:3px solid #8a9bb0"></i>参考: 国内の総合電機(全社の値。空調は一部)</span>
+      </div>
+      <div class="toggle interactive reveal">
+        <button data-mode="gaap" aria-pressed="true">米国2社: GAAP営業利益</button>
+        <button data-mode="adj" aria-pressed="false">調整後営業利益</button>
+      </div>
+      <div class="src reveal"><span class="tag fact">事実</span>各社の決算(ダイキン 2026年3月期、米国2社 2025年12月期) <span class="tag analysis">分析</span>1ドル150円の仮定で円換算。利益の定義が違うので参考値。順位は付けない</div>
+    </div>
+    <svg class="scatter interactive" role="img" aria-label="売上と営業利益率の散布図"></svg>
+  </section>
   <!-- 9 -->
   <section class="slide" id="s09">
     <canvas class="stage interactive" width="1920" height="1080" aria-label="6つの工程が並ぶ工場ラインの3D。製品が流れていく"></canvas>
@@ -262,8 +338,43 @@
     <aside class="panel interactive" aria-live="polite"></aside>
     <div class="foot src reveal"><span class="tag analysis">分析</span>業界共通の「量産品型」の流れ(研究・企画→開発・設計→調達→生産→販売→サービス)に当てはめた。社員紹介は30件のうち17件を読んだ範囲</div>
   </section>
-  <section class="slide todo" id="s10"><div class="kicker">10</div><h2>若いうちに海外に出る道があり、働く条件も数字で確かめられる</h2><div class="placeholder">D3 アイソタイプと数値タイル(準備中)</div></section>
-  <section class="slide todo" id="s11"><div class="kicker">11</div><h2>次の計画は、機器を売る会社から「ソリューション」で稼ぐ会社への転換である</h2><div class="placeholder">D3 推移と投資の面積図(準備中)</div></section>
+  <!-- 10 -->
+  <section class="slide chart-slide" id="s10">
+    <div class="copy">
+      <div class="kicker reveal">10 働く人にとって</div>
+      <h2 class="h2s reveal">若いうちに海外に出る道があり、<br>働く条件も数字で確かめられる</h2>
+    </div>
+    <div class="iso-wrap reveal">
+      <div class="iso-count"><b>0</b>名 が海外拠点実践研修へ(累計)</div>
+      <svg class="iso interactive" role="img" aria-label="人形51個。1つが10人で、合計503名"></svg>
+      <div class="iso-note">人形1つ = 10人。1999年に始まり37期。1〜2年、海外の拠点で働く。経験者から100名以上が基幹職に</div>
+    </div>
+    <div class="tiles">
+      <div class="tile"><div class="k">平均年間給与(提出会社)</div><div class="v">896.5<small>万円</small></div><div class="n">平均41.2歳・前期比+4.9%</div></div>
+      <div class="tile"><div class="k">初任給(学部卒、2026年4月実績)</div><div class="v">30.0<small>万円</small></div><div class="n">修士了 33.0万円・博士了 36.0万円</div></div>
+      <div class="tile"><div class="k">男性の育休取得率</div><div class="v">98.1<small>%</small></div><div class="n">提出会社</div></div>
+      <div class="tile"><div class="k">年間休日</div><div class="v">124<small>日</small></div><div class="n">完全週休2日・有給は毎年22日</div></div>
+      <div class="tile unknown"><div class="k">残業時間・有給取得率</div><div class="v">公式値は確認できず</div><div class="n">面談やOB・OG訪問で聞きたい点</div></div>
+    </div>
+    <div class="src reveal"><span class="tag fact">事実</span>研修: 公式の採用ページ。給与・育休: 有価証券報告書 第123期。初任給・休日: 公式の募集要項(いずれも画面で確認)</div>
+  </section>
+  <!-- 11 -->
+  <section class="slide chart-slide" id="s11">
+    <div class="copy">
+      <div class="kicker reveal">11 次の計画 FUSION30(2026〜2030年度)</div>
+      <h2 class="h2s reveal">次の計画は、機器を売る会社から<br>「ソリューション」で稼ぐ会社への転換</h2>
+      <div class="goals reveal">ソリューション = 機器の提案・保守・遠隔監視など、売ったあとまで含めたサービス。目標: <b>営業利益率 12%超・ROE 15%超</b>(2030年度)</div>
+    </div>
+    <div class="panel-l reveal">
+      <div class="ptitle">空調事業に占めるソリューションの比率</div>
+      <svg class="ratio interactive" role="img" aria-label="ソリューション比率 いま28%、2028年度34%、2030年度40%"></svg>
+    </div>
+    <div class="panel-r reveal">
+      <div class="ptitle">5年間の投資(正方形の面積が金額)</div>
+      <svg class="invest interactive" role="img" aria-label="設備投資1.3兆円、研究開発・デジタル1.2兆円、M&amp;A 5,000億円以上"></svg>
+    </div>
+    <div class="src reveal"><span class="tag news">報道</span>マイナビニュース(2026年5月14日)。斜線は目標。M&amp;Aの点線の枠は「以上」。2030年度の売上の目標額は確認できず</div>
+  </section>
   <!-- 12 -->
   <section class="slide" id="s12">
     <canvas class="stage" width="1920" height="1080" aria-label="データセンターの断面の3D。冷気がサーバーを通って熱くなり、奥へ抜ける"></canvas>
@@ -287,7 +398,25 @@
       </div>
     </div>
   </section>
-  <section class="slide todo" id="s13"><div class="kicker">13</div><h2>空調に絞った強みで、利益率の壁を越えられるかが次の10年の勝負である</h2><div class="placeholder">3D まとめ(準備中)</div></section>
+  <!-- 13 -->
+  <section class="slide" id="s13">
+    <canvas class="stage" width="1160" height="1080" aria-label="室外機から引いて、地球儀とデータセンターが映る3D"></canvas>
+    <div class="spots">
+      <div class="spot"><small>01</small>空調に絞った強み</div>
+      <div class="spot"><small>04・05</small>世界で売る</div>
+      <div class="spot"><small>12</small>データセンターの冷却</div>
+    </div>
+    <div class="copy">
+      <div class="kicker reveal">13 まとめ</div>
+      <h2 class="reveal">空調に絞った強みで、<br>利益率の壁を越えられるかが<br>次の10年の勝負</h2>
+      <div class="lead reveal">「空調に絞って、世界で売る」で5兆円企業になった。次は、ソリューションとデータセンターで利益率を上げられるか。</div>
+      <div class="qs-title reveal">説明会や面談で確かめたい3つの問い</div>
+      <div class="q"><b>Q1</b>OPEN採用とWILL採用で、配属先の幅や異動のしやすさは実際にどれくらい違うか</div>
+      <div class="q"><b>Q2</b>入社後の販売会社への出向は、技術営業・事務系の全員が経験するのか</div>
+      <div class="q"><b>Q3</b>ソリューションへの転換で、新卒の職種や配属の人数は変わるか</div>
+      <div class="src reveal">問いは調査レポートの「確認」から。3D: 説明のための模式図</div>
+    </div>
+  </section>
 
   <div id="disclaimer">個人の企業研究資料です。ダイキン工業株式会社とは関係ありません。ロゴ・写真の権利は同社に帰属します。</div>
   <div id="progress"></div>
@@ -297,9 +426,17 @@
 <script type="module">
 import { startDeck } from './js/deck.js';
 import './js/s01.js';
+import './js/s02.js';
+import './js/s03.js';
 import './js/s04-05.js';
+import './js/s06.js';
+import './js/s07.js';
+import './js/s08.js';
 import './js/s09.js';
+import './js/s10.js';
+import './js/s11.js';
 import './js/s12.js';
+import './js/s13.js';
 startDeck();
 </script>
 </body>
