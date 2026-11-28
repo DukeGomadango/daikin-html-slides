@@ -11,6 +11,14 @@ export function startDeck() {
   const slides = [...deck.querySelectorAll('.slide')];
   let current = -1;
 
+  // 見出しの番号(「03 どう育ったか」の03)と、data-ref のページ番号は、並び順から自動で振る
+  const pageOf = (id) => slides.findIndex((s) => s.id === id) + 1;
+  slides.forEach((s, i) => {
+    const k = s.querySelector('.kicker');
+    if (k && /^\d\d /.test(k.textContent)) k.textContent = String(i + 1).padStart(2, '0') + k.textContent.slice(2);
+  });
+  deck.querySelectorAll('[data-ref]').forEach((el) => { el.textContent = el.dataset.ref.split(' ').map((id) => String(pageOf(id)).padStart(2, '0')).join('・'); });
+
   function fit() {
     const s = Math.min(innerWidth / 1920, innerHeight / 1080);
     deck.style.transform = `translate(-50%, -50%) scale(${s})`;

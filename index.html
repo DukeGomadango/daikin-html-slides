@@ -199,6 +199,14 @@
   </section>
 
   <!-- 2 -->
+  <!-- アジェンダ -->
+  <section class="slide" id="agenda">
+    <div class="kicker reveal">02 アジェンダ</div>
+    <h2 class="reveal">5つの問いで、ダイキンを見ていく</h2>
+    <div class="lead reveal">章を押すと、そのスライドへ飛べます。</div>
+    <svg class="route" viewBox="0 0 1640 40" preserveAspectRatio="none" aria-hidden="true"><path d="M20 20 H1620"/></svg>
+    <div class="chapters interactive"></div>
+  </section>
   <section class="slide chart-slide" id="s02">
     <div class="copy">
       <div class="kicker reveal">02 何の会社か</div>
@@ -339,6 +347,16 @@
     <div class="foot src reveal"><span class="tag analysis">分析</span>業界共通の「量産品型」の流れ(研究・企画→開発・設計→調達→生産→販売→サービス)に当てはめた。社員紹介は30件のうち17件を読んだ範囲</div>
   </section>
   <!-- 10 -->
+  <!-- 4P -->
+  <section class="slide" id="s4p">
+    <div class="copy">
+      <div class="kicker reveal">00 4Pで見る魅力</div>
+      <h2 class="reveal">4つのPで見ると、<br>魅力の核は「海外に出る道」と<br>「数字で確かめられる待遇」</h2>
+      <div class="lead reveal">理念・仕事・人・待遇の4つに分けて、レポートの中身を2つずつ取り出しました。マスを押すと開きます。</div>
+      <div class="src reveal"><span class="tag analysis">分析</span>魅力の核はレポートの分析。各項目の出典と区分は、開いたマスの中に表示</div>
+    </div>
+    <div class="grid4 interactive" aria-live="polite"></div>
+  </section>
   <section class="slide chart-slide" id="s10">
     <div class="copy">
       <div class="kicker reveal">10 働く人にとって</div>
@@ -402,9 +420,9 @@
   <section class="slide" id="s13">
     <canvas class="stage" width="1160" height="1080" aria-label="室外機から引いて、地球儀とデータセンターが映る3D"></canvas>
     <div class="spots">
-      <div class="spot"><small>01</small>空調に絞った強み</div>
-      <div class="spot"><small>04・05</small>世界で売る</div>
-      <div class="spot"><small>12</small>データセンターの冷却</div>
+      <div class="spot"><small data-ref="s01"></small>空調に絞った強み</div>
+      <div class="spot"><small data-ref="s04 s05"></small>世界で売る</div>
+      <div class="spot"><small data-ref="s12"></small>データセンターの冷却</div>
     </div>
     <div class="copy">
       <div class="kicker reveal">13 まとめ</div>
@@ -418,6 +436,37 @@
     </div>
   </section>
 
+  <!-- おわりに -->
+  <section class="slide" id="end">
+    <div class="copy">
+      <div class="kicker reveal">00 おわりに</div>
+      <h2 class="reveal">ご清聴<br>ありがとうございました</h2>
+      <div class="lead reveal">ダイキンは「空調に絞って、世界で売る」ことで5兆円企業になり、いまは利益率という次の壁を、ソリューションとデータセンターで越えようとしている。</div>
+      <button class="pill to-top interactive reveal">最初のスライドに戻る</button>
+    </div>
+    <div class="cards">
+      <div class="card reveal">
+        <h3>この資料の素材</h3>
+        <p>【企業分析】ダイキン工業_総合調査報告書(調査日 2026年11月15日、追補版)。数値は特に断りがなければ連結・2026年3月期・日本基準。</p>
+        <div class="legend"><span class="tag fact">事実</span>決算短信・有価証券報告書・公式サイト <span class="tag news">報道</span>新聞・ニュース <span class="tag second">二次情報</span>企業史の記事など <span class="tag analysis">分析</span>レポート内の計算・整理</div>
+      </div>
+      <div class="card reveal">
+        <h3>主な出典</h3>
+        <ul>
+          <li><span class="tag fact">事実</span>2026年3月期 決算短信、有価証券報告書(第123期)、2027年3月期 第2四半期決算短信</li>
+          <li><span class="tag fact">事実</span>公式の新卒採用ページ・募集要項・FAQ・社員紹介、創業100周年のリリース、2012年のグッドマン買収のリリース</li>
+          <li><span class="tag news">報道</span>マイナビニュース(FUSION30、2026年5月14日)、電波新聞、モノイスト</li>
+          <li><span class="tag second">二次情報</span>企業史の記事(1994年以降の選択と集中、OYLの買収額、2010年の世界1位)</li>
+          <li><span class="tag fact">事実</span>競合: Carrier・Trane Technologies の2025年決算発表</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <h3>画像と3Dについて</h3>
+        <p>ロゴと製品写真は、ダイキン工業の公式サイトから。同社の<b>サイトご利用条件</b>(daikin.co.jp/policy)に従い、個人の企業研究として非公開で使っています。3Dモデルは写真を参考に Blender で作った簡略モデル、地図は Natural Earth(world-atlas)です。</p>
+      </div>
+    </div>
+  </section>
+
   <div id="disclaimer">個人の企業研究資料です。ダイキン工業株式会社とは関係ありません。ロゴ・写真の権利は同社に帰属します。</div>
   <div id="progress"></div>
   <div id="page"></div>
@@ -426,6 +475,7 @@
 <script type="module">
 import { startDeck } from './js/deck.js';
 import './js/s01.js';
+import './js/agenda.js';
 import './js/s02.js';
 import './js/s03.js';
 import './js/s04-05.js';
@@ -433,10 +483,12 @@ import './js/s06.js';
 import './js/s07.js';
 import './js/s08.js';
 import './js/s09.js';
+import './js/s4p.js';
 import './js/s10.js';
 import './js/s11.js';
 import './js/s12.js';
 import './js/s13.js';
+import './js/end.js';
 startDeck();
 </script>
 </body>

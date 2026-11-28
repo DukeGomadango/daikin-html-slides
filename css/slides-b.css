@@ -148,3 +148,63 @@
   border-left: 6px solid var(--blue); box-shadow: 0 6px 18px rgba(11,37,69,.08); }
 #s13 .q b { color: var(--blue); margin-right: 8px; }
 #s13 .src { margin-top: 14px; font-size: 17px; }
+
+/* アジェンダ */
+#agenda h2 { margin-bottom: 10px; }
+#agenda .route { position: absolute; left: 140px; top: 540px; width: 1640px; height: 40px; overflow: visible; }
+#agenda .route path { fill: none; stroke: var(--blue); stroke-width: 6; stroke-linecap: round; opacity: .35; }
+#agenda .chapters { position: absolute; left: 140px; top: 520px; width: 1640px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; }
+#agenda .chapter {
+  font: inherit; text-align: left; cursor: pointer; border: none; background: none; padding: 0; color: var(--navy);
+  display: flex; flex-direction: column; gap: 10px;
+}
+#agenda .chapter .dot {
+  width: 80px; height: 80px; border-radius: 50%; background: #fff; border: 6px solid var(--blue);
+  display: grid; place-items: center; font-size: 38px; font-weight: 900; color: var(--blue);
+  transition: background .2s, color .2s, transform .2s;
+}
+#agenda .chapter .pages { font-size: 20px; color: var(--muted); margin-top: 12px; }
+#agenda .chapter .q { font-size: 42px; font-weight: 900; }
+#agenda .chapter .a { font-size: 24px; line-height: 1.55; color: var(--ink-2); background: #fff; border-radius: 16px; padding: 16px 18px; box-shadow: 0 8px 22px rgba(11,37,69,.08); min-height: 150px; transition: transform .2s, box-shadow .2s; }
+#agenda .chapter:hover .dot, #agenda .chapter:focus-visible .dot { background: var(--blue); color: #fff; transform: scale(1.08); }
+#agenda .chapter:hover .a, #agenda .chapter:focus-visible .a { transform: translateY(-6px); box-shadow: 0 16px 30px rgba(11,37,69,.14); }
+
+/* 4P */
+#s4p .copy { position: absolute; left: 120px; top: 90px; width: 660px; }
+#s4p h2 { font-size: 42px; }
+#s4p .lead { font-size: 28px; margin-bottom: 26px; }
+#s4p .grid4 { position: absolute; left: 800px; top: 130px; width: 1000px; height: 780px; }
+#s4p .ptile {
+  position: absolute; font: inherit; text-align: left; color: var(--navy); cursor: pointer; overflow: hidden;
+  background: #fff; border: none; border-radius: 24px; padding: 30px 34px; box-shadow: 0 10px 28px rgba(11,37,69,.09);
+  border-top: 10px solid var(--c); transition: box-shadow .2s;
+}
+#s4p .ptile:hover { box-shadow: 0 18px 36px rgba(11,37,69,.16); }
+#s4p .head { display: flex; align-items: baseline; gap: 2px; }
+#s4p .big { font-size: 92px; font-weight: 900; color: var(--c); line-height: 1; }
+#s4p .rest { font-size: 40px; font-weight: 700; color: var(--c); }
+#s4p .ja { font-size: 26px; color: var(--ink-2); margin-left: 16px; font-weight: 700; }
+#s4p .one { font-size: 27px; line-height: 1.55; margin-top: 18px; font-weight: 700; }
+#s4p .det { display: none; margin-top: 18px; }
+#s4p .ptile.open .one { color: var(--ink-2); }
+#s4p .ptile.open .det { display: block; }
+#s4p .item { display: grid; grid-template-columns: 56px 1fr; gap: 16px; padding: 18px 0; border-top: 1px solid #e3ebf3; }
+#s4p .item .n { width: 48px; height: 48px; border-radius: 50%; background: var(--c); color: #fff; font-size: 26px; font-weight: 900; display: grid; place-items: center; }
+#s4p .item .h { font-size: 30px; font-weight: 900; margin-bottom: 6px; }
+#s4p .item p { font-size: 25px; line-height: 1.6; color: var(--ink-2); }
+#s4p .item .s { font-size: 18px; color: var(--muted); margin-top: 8px; }
+#s4p .close { font-size: 20px; color: var(--muted); text-align: right; margin-top: 6px; }
+
+/* おわりに */
+#end .copy { position: absolute; left: 140px; top: 200px; width: 760px; }
+#end h2 { font-size: 64px; }
+#end .lead { font-size: 30px; margin-bottom: 40px; }
+#end .cards { position: absolute; right: 120px; top: 80px; width: 900px; display: flex; flex-direction: column; gap: 16px; }
+#end .card { background: #fff; border-radius: 20px; padding: 20px 28px; box-shadow: 0 8px 24px rgba(11,37,69,.08); }
+#end .card h3 { font-size: 28px; margin-bottom: 10px; }
+#end .card li { display: grid; grid-template-columns: 110px 1fr; align-items: start; }
+#end .card li .tag { justify-self: start; margin-top: 3px; }
+#end .card p, #end .card li { font-size: 20px; line-height: 1.6; color: var(--ink-2); }
+#end .card ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+#end .legend { font-size: 18px; color: var(--muted); margin-top: 10px; line-height: 2; }
+#end .pill { font-size: 24px; padding: 10px 26px; }
