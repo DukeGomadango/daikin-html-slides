@@ -58,6 +58,10 @@
 }
 #s03 .year[aria-pressed="true"] { background: var(--c); color: #fff; }
 #s03 .nav { display: flex; gap: 10px; }
+#s03 .stage.point { cursor: pointer; }
+#s03 .ppl { display: flex; align-items: center; gap: 10px; font-size: 24px; margin: 4px 0 10px; }
+#s03 .ppl b { font-size: 28px; color: var(--navy); }
+#s03 .ppl.dim { color: var(--muted); font-size: 20px; }
 #s03 .src { position: absolute; left: 120px; bottom: 76px; width: 640px; font-size: 17px; }
 
 /* 6 切り替え棒グラフ */
