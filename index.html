@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>15人の町工場は、どうやって世界の空調大手になったか — ダイキン工業(個人の企業研究)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/deck.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+    "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.13.0/+esm",
+    "d3": "https://cdn.jsdelivr.net/npm/d3@7.9.0/+esm"
+  }
+}
+</script>
+<style>
+  /* ===== 1枚目 ===== */
+  #s01 { padding: 0; }
+  #s01 .intro-logo {
+    position: absolute; left: 50%; top: 50%; width: 420px; margin: -44px 0 0 -210px;
+    image-rendering: auto; z-index: 5;
+  }
+  #s01 .visual { position: absolute; right: 60px; top: 110px; width: 900px; height: 840px; }
+  #s01 .photo {
+    position: absolute; inset: 0;
+    background: url("assets/official/vrv7-product.jpg") no-repeat;
+    background-size: 1873px auto; background-position: -913px 70px;
+    /* 写真の空色の背景をスライドの背景になじませる */
+    -webkit-mask-image: radial-gradient(ellipse 46% 52% at 50% 50%, #000 70%, transparent 100%);
+            mask-image: radial-gradient(ellipse 46% 52% at 50% 50%, #000 70%, transparent 100%);
+  }
+  #s01 .stage { position: absolute; inset: 0; width: 900px; height: 840px; }
+  #s01 .shadow {
+    position: absolute; left: 50%; bottom: 120px; width: 520px; height: 70px; margin-left: -260px;
+    background: radial-gradient(ellipse at center, rgba(11,37,69,.22), transparent 70%);
+  }
+  #s01 .credit { position: absolute; right: 10px; bottom: 0; }
+  #s01 .copy { position: absolute; left: 140px; top: 260px; width: 860px; }
+  #s01 h1 { font-size: 84px; font-weight: 900; line-height: 1.2; margin: 18px 0 56px; letter-spacing: .01em; }
+  #s01 h1 em { font-style: normal; color: var(--blue); }
+  #s01 .stats { display: flex; gap: 72px; }
+  #s01 .stat .k { font-size: 24px; color: var(--ink-2); margin-bottom: 4px; }
+  #s01 .stat .v { font-size: 76px; font-weight: 900; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  #s01 .stat .v small { font-size: 32px; font-weight: 700; margin-left: 4px; }
+  #s01 .notes { margin-top: 40px; }
+</style>
+</head>
+<body>
+<div id="deck">
+
+  <!-- 1 -->
+  <section class="slide" id="s01">
+    <img class="intro-logo" src="assets/official/daikin-logo.png" alt="ダイキン工業のロゴ">
+    <div class="visual">
+      <div class="shadow"></div>
+      <div class="photo" role="img" aria-label="ビル用マルチエアコン VRV7 の室外機の写真"></div>
+      <canvas class="stage" width="1800" height="1680" aria-label="室外機の3Dモデル(回転)"></canvas>
+      <div class="credit src reveal">写真: ダイキン工業 公式サイト(VRV7)/ 3D: 写真を参考に作った簡略モデル</div>
+    </div>
+    <div class="copy">
+      <div class="kicker reveal">企業研究 ダイキン工業 ─ 1924 → 2026</div>
+      <h1 class="reveal">15人の町工場が、<br><em>売上5兆円・10万人</em>の<br>会社になった</h1>
+      <div class="stats reveal">
+        <div class="stat"><div class="k">働く人</div><div class="v" id="people"></div></div>
+        <div class="stat"><div class="k">売上</div><div class="v" id="sales"></div></div>
+      </div>
+      <div class="notes src reveal">
+        <div><span class="tag second">二次情報</span>創業時15人: 創業100周年式典(2024年5月)での会長の振り返り</div>
+        <div><span class="tag fact">事実</span>2026年3月期 連結の従業員104,095人・売上5兆150億円(決算短信・有価証券報告書)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2〜13: 構成案(OUTLINE.md)のメッセージを仮置き -->
+  <section class="slide todo" id="s02"><div class="kicker">02</div><h2>ダイキンは、ほぼ「空調だけ」の会社である</h2><div class="placeholder">D3 ワッフル図(準備中)</div></section>
+  <section class="slide todo" id="s03"><div class="kicker">03</div><h2>冷媒とエアコンで育ち、1990年代に空調へ絞り込んだ</h2><div class="placeholder">3D 年表の道(準備中)</div></section>
+  <section class="slide todo" id="s04"><div class="kicker">04</div><h2>売上の8割以上は日本の外で生まれている</h2><div class="placeholder">3D 地球儀と地域別の柱(準備中)</div></section>
+  <section class="slide todo" id="s05"><div class="kicker">05</div><h2>世界の地図は、買収で一気に広がった</h2><div class="placeholder">3D 地球儀と買収の弧(準備中)</div></section>
+  <section class="slide todo" id="s06"><div class="kicker">06</div><h2>売上は伸び続けているが、利益率は2期連続で下がった</h2><div class="placeholder">D3 切り替え棒グラフ(準備中)</div></section>
+  <section class="slide todo" id="s07"><div class="kicker">07</div><h2>前の計画は、利益率とROEの目標に届かなかった</h2><div class="placeholder">D3 ブレットチャート(準備中)</div></section>
+  <section class="slide todo" id="s08"><div class="kicker">08</div><h2>規模では米国の2社を上回るが、稼ぐ力では及ばない</h2><div class="placeholder">D3 散布図(準備中)</div></section>
+  <section class="slide todo" id="s09"><div class="kicker">09</div><h2>研究から販売・サービスまで、1つの製品で仕事がつながっている</h2><div class="placeholder">3D 工場ライン(準備中)</div></section>
+  <section class="slide todo" id="s10"><div class="kicker">10</div><h2>若いうちに海外に出る道があり、働く条件も数字で確かめられる</h2><div class="placeholder">D3 アイソタイプと数値タイル(準備中)</div></section>
+  <section class="slide todo" id="s11"><div class="kicker">11</div><h2>次の計画は、機器を売る会社から「ソリューション」で稼ぐ会社への転換である</h2><div class="placeholder">D3 推移と投資の面積図(準備中)</div></section>
+  <section class="slide todo" id="s12"><div class="kicker">12</div><h2>伸びしろの本命は、AIを支えるデータセンターの冷却である</h2><div class="placeholder">3D データセンターの気流(準備中)</div></section>
+  <section class="slide todo" id="s13"><div class="kicker">13</div><h2>空調に絞った強みで、利益率の壁を越えられるかが次の10年の勝負である</h2><div class="placeholder">3D まとめ(準備中)</div></section>
+
+  <div id="disclaimer">個人の企業研究資料です。ダイキン工業株式会社とは関係ありません。ロゴ・写真の権利は同社に帰属します。</div>
+  <div id="progress"></div>
+  <div id="page"></div>
+</div>
+
+<script type="module">
+import { startDeck } from './js/deck.js';
+import './js/s01.js';
+startDeck();
+</script>
+</body>
+</html>

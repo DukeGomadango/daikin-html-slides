@@ -1,0 +1,60 @@
+/* ===== 全スライド共通 ===== */
+:root {
+  --navy: #0b2545;          /* 本文 */
+  --ink-2: #3d5470;         /* 補足の文字 */
+  --muted: #6f8299;
+  --blue: #0097e0;          /* アクセント(空の青) */
+  --sky-1: #f2f8ff;
+  --sky-2: #cfe4f8;
+  --line: rgba(11, 37, 69, .14);
+}
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; background: #0b2545; overflow: hidden; }
+body { font-family: "Noto Sans JP", sans-serif; color: var(--navy); }
+
+/* 1920x1080 で作り、画面に合わせて縮小 */
+#deck {
+  position: absolute; top: 50%; left: 50%;
+  width: 1920px; height: 1080px;
+  transform-origin: center;
+  background: linear-gradient(135deg, var(--sky-1) 0%, var(--sky-2) 100%);
+  overflow: hidden;
+}
+.slide {
+  position: absolute; inset: 0;
+  padding: 110px 140px;
+  opacity: 0; visibility: hidden;
+  transition: opacity .5s ease, visibility .5s;
+}
+.slide.active { opacity: 1; visibility: visible; }
+
+.kicker { font-size: 26px; letter-spacing: .18em; color: var(--blue); font-weight: 700; }
+.slide h2 { font-size: 72px; font-weight: 900; line-height: 1.25; margin: 16px 0 24px; }
+.slide .lead { font-size: 34px; line-height: 1.6; color: var(--ink-2); }
+
+/* 根拠の区分ラベル(事実・報道・二次情報・分析) */
+.src { font-size: 20px; color: var(--muted); line-height: 1.5; }
+.tag {
+  display: inline-block; font-size: 18px; padding: 2px 10px; border-radius: 999px;
+  border: 1px solid currentColor; margin-right: 8px; vertical-align: 2px;
+}
+.tag.fact { color: #1b6e4b; }
+.tag.news { color: #8a5a00; }
+.tag.second { color: #a0442a; }
+.tag.analysis { color: #4b4fa8; }
+
+/* まだ作っていないスライド */
+.slide.todo .placeholder {
+  margin-top: 60px; padding: 40px; border: 3px dashed var(--line); border-radius: 24px;
+  font-size: 30px; color: var(--muted);
+}
+
+/* 共通の帯 */
+#disclaimer {
+  position: absolute; left: 60px; bottom: 30px; z-index: 20;
+  font-size: 18px; color: var(--muted);
+}
+#progress { position: absolute; left: 0; bottom: 0; height: 6px; background: var(--blue); transition: width .4s ease; z-index: 20; }
+#page { position: absolute; right: 60px; bottom: 28px; font-size: 24px; color: var(--muted); z-index: 20; }
+
+@media (prefers-reduced-motion: reduce) { .slide { transition: none; } }
