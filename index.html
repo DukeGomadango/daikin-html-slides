@@ -49,6 +49,47 @@
   #s01 .stat .v { font-size: 76px; font-weight: 900; line-height: 1.1; font-variant-numeric: tabular-nums; }
   #s01 .stat .v small { font-size: 32px; font-weight: 700; margin-left: 4px; }
   #s01 .notes { margin-top: 40px; }
+
+  /* ===== 9枚目 ===== */
+  #s09 { padding: 0; }
+  #s09 .stage { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+  #s09 .head { position: absolute; left: 120px; top: 80px; width: 1100px; pointer-events: none; }
+  #s09 .head h2 { font-size: 60px; margin: 10px 0 14px; }
+  #s09 .head .lead { font-size: 28px; }
+  #s09 .labels { position: absolute; inset: 0; pointer-events: none; }
+  #s09 .station-label {
+    position: absolute; left: 0; top: 0; pointer-events: auto; cursor: pointer;
+    font: inherit; font-size: 26px; font-weight: 700; color: var(--navy);
+    background: rgba(255,255,255,.92); border: 2px solid var(--blue); border-radius: 14px;
+    padding: 8px 18px; white-space: nowrap; box-shadow: 0 6px 18px rgba(11,37,69,.12);
+  }
+  #s09 .station-label .no { color: var(--blue); margin-right: 6px; }
+  #s09 .station-label small { display: block; font-size: 18px; font-weight: 500; color: #a0442a; }
+  #s09 .station-label.unknown { border-style: dashed; border-color: #a0442a; }
+  #s09 .station-label.on { background: var(--blue); color: #fff; }
+  #s09 .station-label.on .no { color: #fff; }
+  #s09 .panel {
+    position: absolute; right: 50px; top: 110px; width: 600px; max-height: 840px; overflow: auto;
+    background: rgba(255,255,255,.96); border-radius: 24px; padding: 34px 38px;
+    box-shadow: 0 20px 50px rgba(11,37,69,.18);
+    opacity: 0; transform: translateX(40px); pointer-events: none;
+    transition: opacity .4s ease, transform .4s ease;
+  }
+  #s09 .panel.open { opacity: 1; transform: none; pointer-events: auto; }
+  #s09 .panel .kicker { font-size: 34px; letter-spacing: .04em; }
+  #s09 .panel .jobs { font-size: 22px; color: var(--muted); margin: 6px 0 18px; }
+  #s09 .panel ul { padding-left: 1.1em; margin-bottom: 16px; }
+  #s09 .panel li { font-size: 24px; line-height: 1.6; margin-bottom: 10px; }
+  #s09 .panel img { width: 100%; border-radius: 12px; margin: 6px 0 4px; background: #fff; }
+  #s09 .panel .back {
+    margin-top: 18px; font: inherit; font-size: 22px; padding: 8px 24px; border-radius: 999px;
+    border: 2px solid var(--blue); background: #fff; color: var(--blue); cursor: pointer;
+  }
+  #s09 .foot { position: absolute; left: 120px; bottom: 70px; width: 1400px; }
+  /* 工程に寄っているあいだは、見出しと注記を隠して3Dとパネルを見せる */
+  #s09 .head, #s09 .foot { transition: opacity .4s ease; }
+  #s09.focused .head { opacity: 0; }
+  #s09.focused .foot { visibility: hidden; }   /* .foot は GSAP が opacity を直接書くので visibility で隠す */
 </style>
 </head>
 <body>
@@ -85,7 +126,18 @@
   <section class="slide todo" id="s06"><div class="kicker">06</div><h2>売上は伸び続けているが、利益率は2期連続で下がった</h2><div class="placeholder">D3 切り替え棒グラフ(準備中)</div></section>
   <section class="slide todo" id="s07"><div class="kicker">07</div><h2>前の計画は、利益率とROEの目標に届かなかった</h2><div class="placeholder">D3 ブレットチャート(準備中)</div></section>
   <section class="slide todo" id="s08"><div class="kicker">08</div><h2>規模では米国の2社を上回るが、稼ぐ力では及ばない</h2><div class="placeholder">D3 散布図(準備中)</div></section>
-  <section class="slide todo" id="s09"><div class="kicker">09</div><h2>研究から販売・サービスまで、1つの製品で仕事がつながっている</h2><div class="placeholder">3D 工場ライン(準備中)</div></section>
+  <!-- 9 -->
+  <section class="slide" id="s09">
+    <canvas class="stage interactive" width="1920" height="1080" aria-label="6つの工程が並ぶ工場ラインの3D。製品が流れていく"></canvas>
+    <div class="labels interactive"></div>
+    <div class="head">
+      <div class="kicker reveal">09 仕事の流れ</div>
+      <h2 class="reveal">研究から販売・サービスまで、<br>1つの製品で仕事がつながっている</h2>
+      <div class="lead reveal">製品は④生産を通ると、図面(線)から実物に変わります。工程をクリックすると、社員紹介に出てくる仕事の例が見られます。</div>
+    </div>
+    <aside class="panel interactive" aria-live="polite"></aside>
+    <div class="foot src reveal"><span class="tag analysis">分析</span>業界共通の「量産品型」の流れ(研究・企画→開発・設計→調達→生産→販売→サービス)に当てはめた。社員紹介は30件のうち17件を読んだ範囲</div>
+  </section>
   <section class="slide todo" id="s10"><div class="kicker">10</div><h2>若いうちに海外に出る道があり、働く条件も数字で確かめられる</h2><div class="placeholder">D3 アイソタイプと数値タイル(準備中)</div></section>
   <section class="slide todo" id="s11"><div class="kicker">11</div><h2>次の計画は、機器を売る会社から「ソリューション」で稼ぐ会社への転換である</h2><div class="placeholder">D3 推移と投資の面積図(準備中)</div></section>
   <section class="slide todo" id="s12"><div class="kicker">12</div><h2>伸びしろの本命は、AIを支えるデータセンターの冷却である</h2><div class="placeholder">3D データセンターの気流(準備中)</div></section>
@@ -99,6 +151,7 @@
 <script type="module">
 import { startDeck } from './js/deck.js';
 import './js/s01.js';
+import './js/s09.js';
 startDeck();
 </script>
 </body>
