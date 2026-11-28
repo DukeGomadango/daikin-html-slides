@@ -15,7 +15,8 @@
     "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
     "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
     "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.13.0/+esm",
-    "d3": "https://cdn.jsdelivr.net/npm/d3@7.9.0/+esm"
+    "d3": "https://cdn.jsdelivr.net/npm/d3@7.9.0/+esm",
+    "topojson-client": "https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/+esm"
   }
 }
 </script>
@@ -90,6 +91,59 @@
   #s09 .head, #s09 .foot { transition: opacity .4s ease; }
   #s09.focused .head { opacity: 0; }
 
+  /* ===== 4・5枚目(地球儀) ===== */
+  .globe-slide { padding: 0; }
+  .globe-slide .globe-host { position: absolute; left: 760px; top: 0; width: 1160px; height: 1080px; }
+  .globe-slide .globe-canvas { position: absolute; inset: 0; width: 1160px; height: 1080px; }
+  .globe-slide .pin {
+    position: absolute; left: 0; top: 0; pointer-events: none; white-space: nowrap;
+    font-size: 22px; font-weight: 700; color: var(--navy);
+    background: rgba(255,255,255,.9); border-radius: 8px; padding: 2px 10px;
+    transition: opacity .2s;
+  }
+  .globe-slide .pin.arc { background: #ffb454; color: #3b2400; }
+  .globe-slide .copy { position: absolute; left: 120px; top: 90px; width: 760px; }
+  .globe-slide h2 { font-size: 60px; margin: 10px 0 18px; }
+  .globe-slide .src { margin-top: 18px; font-size: 18px; }
+  .globe-tip {
+    position: absolute; pointer-events: none; opacity: 0; transition: opacity .12s; white-space: nowrap;
+    background: #fff; border-radius: 12px; padding: 12px 18px; font-size: 22px; line-height: 1.5;
+    box-shadow: 0 8px 24px rgba(11,37,69,.18);
+  }
+  .globe-tip b { font-size: 26px; }
+  .globe-tip .k { color: var(--muted); }
+  #s04 .big { display: flex; align-items: baseline; gap: 6px; margin-bottom: 22px; }
+  #s04 .big b { font-size: 120px; font-weight: 900; color: var(--blue); line-height: 1; }
+  #s04 .big small { font-size: 48px; font-weight: 900; color: var(--blue); }
+  #s04 .big span { font-size: 26px; color: var(--ink-2); margin-left: 16px; }
+  #s04 .regions { display: grid; gap: 6px; }
+  #s04 .region {
+    display: grid; grid-template-columns: 220px 1fr 160px 80px; align-items: center; gap: 12px;
+    font: inherit; font-size: 24px; text-align: left; color: var(--navy);
+    background: transparent; border: 0; border-radius: 10px; padding: 6px 10px; cursor: pointer;
+  }
+  #s04 .region .b { height: 16px; border-radius: 0 4px 4px 0; background: var(--blue); width: var(--w); opacity: .8; }
+  #s04 .region .v, #s04 .region .s { text-align: right; font-variant-numeric: tabular-nums; }
+  #s04 .region .s { color: var(--muted); }
+  #s04 .region.on, #s04 .region:hover { background: rgba(0,151,224,.1); }
+  #s04 .region.other { cursor: default; color: var(--muted); }
+  #s04 .region.other .b { background: #9fb3c8; }
+  #s04 .hint { font-size: 22px; color: var(--ink-2); margin-top: 14px; }
+  #s05 .steps { list-style: none; padding: 0; margin: 10px 0 22px; display: grid; gap: 14px; }
+  #s05 .step {
+    font-size: 26px; line-height: 1.5; padding: 14px 20px; border-radius: 14px; border-left: 6px solid #c9d6e3;
+    background: rgba(255,255,255,.6); color: var(--ink-2); transition: all .4s;
+  }
+  #s05 .step b { display: block; font-size: 34px; color: var(--navy); }
+  #s05 .step .tag { margin-left: 8px; }
+  #s05 .step.on { border-left-color: #ffb454; background: #fff; color: var(--navy); box-shadow: 0 8px 22px rgba(11,37,69,.1); }
+  #s05 .lead { font-size: 24px; }
+  #s05 .lead .tag { margin-left: 8px; }
+  #s05 .replay {
+    margin-top: 18px; font: inherit; font-size: 22px; padding: 8px 24px; border-radius: 999px; cursor: pointer;
+    border: 2px solid var(--blue); background: #fff; color: var(--blue);
+  }
+
   /* ===== 12枚目 ===== */
   #s12 { padding: 0; }
   #s12 .stage { position: absolute; inset: 0; width: 1920px; height: 1080px; }
@@ -146,8 +200,53 @@
   <!-- 2〜13: 構成案(OUTLINE.md)のメッセージを仮置き -->
   <section class="slide todo" id="s02"><div class="kicker">02</div><h2>ダイキンは、ほぼ「空調だけ」の会社である</h2><div class="placeholder">D3 ワッフル図(準備中)</div></section>
   <section class="slide todo" id="s03"><div class="kicker">03</div><h2>冷媒とエアコンで育ち、1990年代に空調へ絞り込んだ</h2><div class="placeholder">3D 年表の道(準備中)</div></section>
-  <section class="slide todo" id="s04"><div class="kicker">04</div><h2>売上の8割以上は日本の外で生まれている</h2><div class="placeholder">3D 地球儀と地域別の柱(準備中)</div></section>
-  <section class="slide todo" id="s05"><div class="kicker">05</div><h2>世界の地図は、買収で一気に広がった</h2><div class="placeholder">3D 地球儀と買収の弧(準備中)</div></section>
+  <!-- 4 -->
+  <section class="slide globe-slide" id="s04">
+    <div class="globe-host interactive">
+      <div class="pin" data-pin="0">米国</div>
+      <div class="pin" data-pin="1">欧州</div>
+      <div class="pin" data-pin="2">日本</div>
+      <div class="pin" data-pin="3">アジア・オセアニア</div>
+      <div class="pin" data-pin="4">中国</div>
+      <div class="globe-tip" role="status"></div>
+    </div>
+    <div class="copy">
+      <div class="kicker reveal">04 どこで売っているか</div>
+      <h2 class="reveal">売上の8割以上は、<br>日本の外で生まれている</h2>
+      <div class="big reveal"><b>83.9</b><small>%</small><span>日本以外の売上の割合</span></div>
+      <div class="regions interactive reveal" role="list">
+        <button class="region" role="listitem"><span class="n">米国</span><span class="b" style="--w:100%"></span><span class="v">1兆7,865億円</span><span class="s">35.6%</span></button>
+        <button class="region" role="listitem"><span class="n">欧州</span><span class="b" style="--w:48%"></span><span class="v">8,578億円</span><span class="s">17.1%</span></button>
+        <button class="region" role="listitem"><span class="n">日本</span><span class="b" style="--w:45%"></span><span class="v">8,096億円</span><span class="s">16.1%</span></button>
+        <button class="region" role="listitem"><span class="n">アジア・オセアニア</span><span class="b" style="--w:40%"></span><span class="v">7,112億円</span><span class="s">14.2%</span></button>
+        <button class="region" role="listitem"><span class="n">中国</span><span class="b" style="--w:26%"></span><span class="v">4,719億円</span><span class="s">9.4%</span></button>
+        <div class="region other" role="listitem"><span class="n">その他</span><span class="b" style="--w:21%"></span><span class="v">3,779億円</span><span class="s">7.5%</span></div>
+      </div>
+      <div class="hint reveal">地域名にカーソルを合わせると、地球儀がその地域へ回ります。</div>
+      <div class="src reveal"><span class="tag fact">事実</span>2026年3月期 決算短信の地域別売上 <span class="tag analysis">分析</span>構成比は金額から計算。決算説明資料の区分(米州など)とは違う可能性がある</div>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section class="slide globe-slide" id="s05">
+    <div class="globe-host interactive">
+      <div class="pin arc" data-pin="0">1972 ベルギー</div>
+      <div class="pin arc" data-pin="1">2006 マレーシア</div>
+      <div class="pin arc" data-pin="2">2012 米国</div>
+    </div>
+    <div class="copy">
+      <div class="kicker reveal">05 どうやって広げたか</div>
+      <h2 class="reveal">世界の地図は、<br>買収で一気に広がった</h2>
+      <ol class="steps reveal">
+        <li class="step"><b>1972</b>ベルギーで欧州の生産を始める<span class="tag second">二次情報</span></li>
+        <li class="step"><b>2006</b>マレーシアの空調大手 OYL を買収(約2,400億円台、資料で額が食い違う)<span class="tag second">二次情報</span></li>
+        <li class="step"><b>2012</b>米国のグッドマンを総額37億ドル(約2,960億円)で買収し、北米の住宅用空調に本格参入<span class="tag fact">事実</span></li>
+      </ol>
+      <div class="lead reveal">2010年には空調の売上で世界1位になったと伝えられる<span class="tag second">二次情報</span></div>
+      <button class="replay interactive reveal">もう一度見る</button>
+      <div class="src reveal">出典: 2012年のグッドマン買収リリース(事実)、企業史の記事(the-shashi、newswitch、digima ほか)</div>
+    </div>
+  </section>
   <section class="slide todo" id="s06"><div class="kicker">06</div><h2>売上は伸び続けているが、利益率は2期連続で下がった</h2><div class="placeholder">D3 切り替え棒グラフ(準備中)</div></section>
   <section class="slide todo" id="s07"><div class="kicker">07</div><h2>前の計画は、利益率とROEの目標に届かなかった</h2><div class="placeholder">D3 ブレットチャート(準備中)</div></section>
   <section class="slide todo" id="s08"><div class="kicker">08</div><h2>規模では米国の2社を上回るが、稼ぐ力では及ばない</h2><div class="placeholder">D3 散布図(準備中)</div></section>
@@ -198,6 +297,7 @@
 <script type="module">
 import { startDeck } from './js/deck.js';
 import './js/s01.js';
+import './js/s04-05.js';
 import './js/s09.js';
 import './js/s12.js';
 startDeck();
