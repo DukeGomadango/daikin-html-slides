@@ -5,6 +5,7 @@ import { gsap } from 'gsap';
 import * as d3 from 'd3';
 import { feature } from 'topojson-client';
 import { registerSlide, reduceMotion } from './deck.js';
+import { orbitDrag } from './orbit-drag.js';
 
 const slide = document.getElementById('s13');
 const canvas = slide.querySelector('.stage');
@@ -76,6 +77,8 @@ const NEAR = { ...cam };
 const FAR = { px: -0.6, py: 6.6, pz: 13.6, lx: -0.9, ly: 0.6, lz: -0.8 };
 
 const v = new THREE.Vector3();
+const lookAt = new THREE.Vector3();
+const orbit = orbitDrag(canvas, { yawMax: 0.7, pitchMin: -0.3, pitchMax: 0.3 });
 const clock = new THREE.Clock();
 renderer.setAnimationLoop(() => {
   const dt = Math.min(clock.getDelta(), 0.1);
@@ -84,17 +87,20 @@ renderer.setAnimationLoop(() => {
   mixer?.update(run);
   globe.rotation.y += run * 0.25;
   camera.position.set(cam.px, cam.py, cam.pz);
-  camera.lookAt(cam.lx, cam.ly, cam.lz);
+  orbit.update(dt);
+  orbit.begin(camera, lookAt.set(cam.lx, cam.ly, cam.lz));
   renderer.render(scene, camera);
   LABEL_AT.forEach((p, i) => {
     v.copy(p).project(camera);
     labels[i].style.transform = `translate(${(v.x + 1) / 2 * W}px, ${(1 - v.y) / 2 * H}px) translate(-50%, -100%)`;
   });
+  orbit.end(camera);
 });
 
 registerSlide('s13', {
   enter() {
     Object.assign(cam, NEAR);
+    orbit.reset(false);
     gsap.killTweensOf(cam);
     gsap.to(cam, { ...FAR, duration: reduceMotion ? 0 : 3.2, delay: reduceMotion ? 0 : 0.5, ease: 'power2.inOut' });
     gsap.fromTo(labels, { opacity: 0 }, { opacity: 1, duration: reduceMotion ? 0 : 0.5, stagger: reduceMotion ? 0 : 0.2, delay: reduceMotion ? 0 : 3.0 });

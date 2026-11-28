@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { gsap } from 'gsap';
 import { registerSlide, reduceMotion } from './deck.js';
+import { orbitDrag } from './orbit-drag.js';
 
 const slide = document.getElementById('s12');
 const canvas = slide.querySelector('.stage');
@@ -165,6 +166,7 @@ function airPath(p, out) {
   return heat;
 }
 
+const orbit = orbitDrag(canvas, { yawMax: 0.5, pitchMax: 0.3 });
 const clock = new THREE.Clock();
 const tmp = new THREE.Vector3();
 renderer.setAnimationLoop(() => {
@@ -187,12 +189,15 @@ renderer.setAnimationLoop(() => {
   }
   geo.attributes.position.needsUpdate = true;
   geo.attributes.color.needsUpdate = true;
-  camera.lookAt(look);
+  orbit.update(dt);
+  orbit.begin(camera, look);
   renderer.render(scene, camera);
+  orbit.end(camera);
 });
 
 registerSlide('s12', {
   enter() {
+    orbit.reset(false);
     setMode('air');
     gsap.fromTo(slide.querySelectorAll('.reveal'), { opacity: 0, y: 20 },
       { opacity: 1, y: 0, duration: reduceMotion ? 0 : 0.6, stagger: reduceMotion ? 0 : 0.1 });

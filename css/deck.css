@@ -58,3 +58,8 @@ body { font-family: "Noto Sans JP", sans-serif; color: var(--navy); }
 #page { position: absolute; right: 60px; bottom: 28px; font-size: 24px; color: var(--muted); z-index: 20; }
 
 @media (prefers-reduced-motion: reduce) { .slide { transition: none; } }
+
+/* 3Dをつかんで回せることを、カーソルで示す */
+canvas.grab { cursor: grab; touch-action: none; }
+canvas.grabbing { cursor: grabbing; }
+#s01 .photo { pointer-events: none; }

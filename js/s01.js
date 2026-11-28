@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { gsap } from 'gsap';
 import { registerSlide, reduceMotion } from './deck.js';
+import { orbitDrag } from './orbit-drag.js';
 
 const slide = document.getElementById('s01');
 const canvas = slide.querySelector('.stage');
@@ -40,6 +41,7 @@ new GLTFLoader().load('assets/models/outdoor-unit.glb', (gltf) => {
   gltf.animations.forEach((clip) => mixer.clipAction(clip).play());
 });
 
+const orbit = orbitDrag(canvas);
 const clock = new THREE.Clock();
 let spinning = false;
 let swayT = 0;
@@ -48,8 +50,12 @@ renderer.setAnimationLoop(() => {
   if (!slide.classList.contains('active')) return;
   if (mixer) mixer.update(dt);
   // 1回転させると背面ばかり映るので、写真の角度を中心に左右へゆっくり振る
-  if (spinning && !reduceMotion) { swayT += dt; turntable.rotation.y = Math.sin(swayT * 0.5) * 0.5; }
+  // つかんで回している間と、その直後は、自動の首振りを止める
+  if (spinning && !reduceMotion && !orbit.dragged) { swayT += dt; turntable.rotation.y = Math.sin(swayT * 0.5) * 0.5; }
+  orbit.update(dt);
+  orbit.begin(camera, target);
   renderer.render(scene, camera);
+  orbit.end(camera);
 });
 
 /* ---------- 数字のカウントアップ ---------- */
@@ -69,6 +75,7 @@ function reset() {
   spinning = false;
   swayT = 0;
   turntable.rotation.y = 0;
+  orbit.reset(false);
   gsap.set($('.intro-logo'), { opacity: 0, scale: 0.9, x: 0, y: 0 });
   gsap.set($('.photo'), { opacity: 0, x: 60, clipPath: 'inset(0% 0% 0% 0%)' });
   gsap.set(canvas, { opacity: 0, clipPath: 'inset(100% 0% 0% 0%)' });

@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { gsap } from 'gsap';
 import { registerSlide, reduceMotion } from './deck.js';
+import { orbitDrag } from './orbit-drag.js';
 
 const slide = document.getElementById('s09');
 const canvas = slide.querySelector('.stage');
@@ -243,7 +244,9 @@ canvas.addEventListener('click', (e) => {
   if (hit) focus(hit.object.userData.index);
 });
 
+const orbit = orbitDrag(canvas, { yawMax: 0.6, pitchMax: 0.3 });
 function moveCamera(pos, target) {
+  orbit.reset();
   const d = reduceMotion ? 0 : 1.2;
   gsap.to(camera.position, { x: pos.x, y: pos.y, z: pos.z, duration: d, ease: 'power3.inOut', overwrite: true });
   gsap.to(look, { x: target.x, y: target.y, z: target.z, duration: d, ease: 'power3.inOut', overwrite: true });
@@ -301,9 +304,11 @@ renderer.setAnimationLoop(() => {
     r.material.opacity = 1 - p;
     r.material.transparent = true;
   });
-  camera.lookAt(look);
+  orbit.update(dt);
+  orbit.begin(camera, look);
   placeLabels();
   renderer.render(scene, camera);
+  orbit.end(camera);
 });
 
 registerSlide('s09', {
