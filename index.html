@@ -177,7 +177,7 @@
 <div id="deck">
 
   <!-- 1 -->
-  <section class="slide" id="s01">
+  <section class="slide" id="s01" data-min="0.75">
     <img class="intro-logo" src="assets/official/daikin-logo.png" alt="ダイキン工業のロゴ">
     <div class="visual">
       <div class="shadow"></div>
@@ -197,18 +197,27 @@
         <div><span class="tag fact">事実</span>2026年3月期 連結の従業員104,095人・売上5兆150億円(決算短信・有価証券報告書)</div>
       </div>
     </div>
+    <aside class="notes">
+      <p>最初に数字を2つ。創業時15人の町工場が、いまは従業員約10万4,000人、売上5兆150億円の会社。</p>
+      <p>15人は、会長が創業100周年の式典で振り返った数字(二次情報)。売上と従業員は決算短信・有価証券報告書(事実)。</p>
+      <p>今日は、この会社が何で大きくなり、いま何に挑んでいるかを15分で見ていきます。</p>
+    </aside>
   </section>
 
   <!-- 2 -->
   <!-- アジェンダ -->
-  <section class="slide" id="agenda">
+  <section class="slide" id="agenda" data-min="0.5">
     <div class="kicker reveal">02 アジェンダ</div>
     <h2 class="reveal">5つの問いで、ダイキンを見ていく</h2>
     <div class="lead reveal">章を押すと、そのスライドへ飛べます。</div>
     <svg class="route" viewBox="0 0 1640 40" preserveAspectRatio="none" aria-hidden="true"><path d="M20 20 H1620"/></svg>
     <div class="chapters interactive"></div>
+    <aside class="notes">
+      <p>5つの問いの順に進めます。何の会社か → どこで稼ぐか → 稼ぐ力は → 働く場として → これから。</p>
+      <p>先に結論。「空調に絞って、世界で売る」で育ち、次の壁は利益率です。</p>
+    </aside>
   </section>
-  <section class="slide chart-slide" id="s02">
+  <section class="slide chart-slide" id="s02" data-min="0.75">
     <div class="copy">
       <div class="kicker reveal">02 何の会社か</div>
       <h2 class="h2s reveal">ダイキンは、<br>ほぼ「空調だけ」の会社である</h2>
@@ -225,9 +234,14 @@
       <div class="src reveal"><span class="tag fact">事実</span>2026年3月期 決算短信のセグメント別売上・営業利益 <span class="tag analysis">分析</span>構成比とマス数(四捨五入)。マスにカーソルを合わせる(スマホはタップする)と金額が出ます</div>
     </div>
     <svg class="waffle interactive" role="img" aria-label="100マスのうち、売上では92マスが空調・冷凍機、6マスが化学、2マスがその他"></svg>
+    <aside class="notes">
+      <p>100マスのうち92マスが空調・冷凍機。ほぼ「空調だけ」の会社です。</p>
+      <p>「営業利益で見る」に切り替えると、化学は売上では5.6%なのに、利益では約8%を占めます。</p>
+      <p>金額は決算短信のセグメント別(事実)、構成比とマス数は分析。</p>
+    </aside>
   </section>
   <!-- 3 -->
-  <section class="slide" id="s03">
+  <section class="slide" id="s03" data-min="1.5">
     <canvas class="stage interactive" width="1240" height="1080" aria-label="100年の道の3D。町工場から工場、海外の拠点へと、道ぞいの建物と人が増えていく。ドラッグで道を進める"></canvas>
     <div class="copy">
       <div class="kicker reveal">03 どう育ったか</div>
@@ -241,9 +255,17 @@
       </div>
     </div>
     <div class="src reveal">出典: 公式の概要データ、創業100周年のリリース、会社説明会資料、有価証券報告書の沿革、2012年のリリース(事実)。1994年の選択と集中・OYL・2010年の世界1位は企業史の記事(二次情報)</div>
+    <aside class="notes">
+      <p>道を進みながら100年を見ます。最初は細い路地と、15人の町工場。</p>
+      <p>1930年代に冷媒(フロン)を国産化。製造開始の年は資料で食い違うので、年代で示しています。</p>
+      <p>1958年にルームエアコンへ進出し、1970年に滋賀で量産を始めました。</p>
+      <p>1994年から空調に絞り込んだと伝えられます(二次情報)。ほかの建物が沈むのは、その表現です。</p>
+      <p>2006年にマレーシアのOYL、2012年に米国のグッドマンを買収し、道が海外へ枝分かれします。2010年に空調で世界1位になったと伝えられます(二次情報)。</p>
+      <p>人形の数は、1924年と2024・2026年以外はイメージです。</p>
+    </aside>
   </section>
   <!-- 4 -->
-  <section class="slide globe-slide" id="s04">
+  <section class="slide globe-slide" id="s04" data-min="1.25">
     <div class="globe-host interactive">
       <div class="pin" data-pin="0">米国</div>
       <div class="pin" data-pin="1">欧州</div>
@@ -267,10 +289,14 @@
       <div class="hint reveal">地域名にカーソルを合わせる(スマホはタップする)と、地球儀がその地域へ回ります。</div>
       <div class="src reveal"><span class="tag fact">事実</span>2026年3月期 決算短信の地域別売上 <span class="tag analysis">分析</span>構成比は金額から計算。決算説明資料の区分(米州など)とは違う可能性がある</div>
     </div>
+    <aside class="notes">
+      <p>売上の83.9%が日本の外で生まれています。最大は米国の35.6%、欧州17.1%、日本は16.1%。</p>
+      <p>地域名に合わせると、地球儀がその地域へ回ります。比率は決算短信の金額から計算(分析)。</p>
+    </aside>
   </section>
 
   <!-- 5 -->
-  <section class="slide globe-slide" id="s05">
+  <section class="slide globe-slide" id="s05" data-min="0.75">
     <div class="globe-host interactive">
       <div class="pin arc" data-pin="0">1972 ベルギー</div>
       <div class="pin arc" data-pin="1">2006 マレーシア</div>
@@ -288,9 +314,13 @@
       <button class="replay interactive reveal">もう一度見る</button>
       <div class="src reveal">出典: 2012年のグッドマン買収リリース(事実)、企業史の記事(the-shashi、newswitch、digima ほか)</div>
     </div>
+    <aside class="notes">
+      <p>広がり方の中心は買収です。</p>
+      <p>2006年のOYLは約2,400億円台(資料で額が食い違う、二次情報)。2012年のグッドマンは総額37億ドル(公式リリース、事実)。</p>
+    </aside>
   </section>
   <!-- 6 -->
-  <section class="slide chart-slide" id="s06">
+  <section class="slide chart-slide" id="s06" data-min="1.0">
     <div class="copy">
       <div class="kicker reveal">06 業績</div>
       <h2 class="h2s reveal">売上は伸び続けているが、<br>利益率は2期連続で下がった</h2>
@@ -304,9 +334,14 @@
       <div class="src reveal"><span class="tag fact">事実</span>決算短信(2024〜2026年3月期の実績、2027年3月期の期初予想と2026年11月5日の修正後予想) <span class="tag analysis">分析</span>営業利益率は計算値</div>
     </div>
     <svg class="bars interactive" role="img" aria-label="2024年3月期から2027年3月期予想までの売上・営業利益・営業利益率の棒グラフ"></svg>
+    <aside class="notes">
+      <p>売上は3期続けて増え、2026年3月期に初めて5兆円を超えました。営業利益も過去最高です。</p>
+      <p>ただ、利益率は8.9% → 8.5% → 8.3%と、2期続けて下がっています。ここが今日の「課題」です。</p>
+      <p>斜線は会社予想。11月5日に上方修正されました。</p>
+    </aside>
   </section>
   <!-- 7 -->
-  <section class="slide chart-slide" id="s07">
+  <section class="slide chart-slide" id="s07" data-min="0.75">
     <div class="copy">
       <div class="kicker reveal">07 前の計画の通信簿</div>
       <h2 class="h2s reveal">前の計画(FUSION25)は、<br>利益率とROEの目標に届かなかった</h2>
@@ -315,9 +350,13 @@
     </div>
     <svg class="bullet interactive" role="img" aria-label="営業利益率は目標11.0%に対し実績8.3%、ROEは目標12.0%に対し実績9.1%"></svg>
     <div class="src reveal"><span class="tag news">報道</span>マイナビニュース(2026年5月14日)。FUSION30 の2030年度目標は「12%超」「15%超」</div>
+    <aside class="notes">
+      <p>前の計画FUSION25の目標は、営業利益率11.0%・ROE12.0%。実績は8.3%・9.1%で届きませんでした(報道)。</p>
+      <p>ボタンで、次の計画FUSION30の目標を重ねます。2030年度に営業利益率12%超、ROE15%超。</p>
+    </aside>
   </section>
   <!-- 8 -->
-  <section class="slide chart-slide" id="s08">
+  <section class="slide chart-slide" id="s08" data-min="1.0">
     <div class="copy">
       <div class="kicker reveal">08 世界のライバルと比べる</div>
       <h2 class="h2s reveal">規模では米国の2社を上回るが、<br>稼ぐ力では及ばない</h2>
@@ -334,9 +373,14 @@
       <div class="src reveal"><span class="tag fact">事実</span>各社の決算(ダイキン 2026年3月期、米国2社 2025年12月期) <span class="tag analysis">分析</span>1ドル150円の仮定で円換算。利益の定義が違うので参考値。順位は付けない</div>
     </div>
     <svg class="scatter interactive" role="img" aria-label="売上と営業利益率の散布図"></svg>
+    <aside class="notes">
+      <p>規模では、米国のキヤリアとトレーンを上回ります(1ドル150円の仮定)。</p>
+      <p>ただ、利益率はトレーン18.6%、キヤリアの調整後15.1%に及びません。</p>
+      <p>利益の定義が違うので参考値で、順位は付けません。三菱電機・パナソニックは全社の数値なので白抜きの参考点です。</p>
+    </aside>
   </section>
   <!-- 9 -->
-  <section class="slide" id="s09">
+  <section class="slide" id="s09" data-min="1.25">
     <canvas class="stage interactive" width="1920" height="1080" aria-label="6つの工程が並ぶ工場ラインの3D。製品が流れていく"></canvas>
     <div class="labels interactive"></div>
     <div class="head">
@@ -346,10 +390,15 @@
     </div>
     <aside class="panel interactive" aria-live="polite"></aside>
     <div class="foot src reveal"><span class="tag analysis">分析</span>業界共通の「量産品型」の流れ(研究・企画→開発・設計→調達→生産→販売→サービス)に当てはめた。社員紹介は30件のうち17件を読んだ範囲</div>
+    <aside class="notes">
+      <p>仕事は6つの工程でつながっています。研究・企画、開発・設計、調達・物流、生産、販売、サービス。</p>
+      <p>工程を押すと、社員紹介に出てくる仕事の例が見られます。入社数年でトルコやドイツの工場に出た例もあります。</p>
+      <p>調達の仕事の中身は確認できなかったので、そう明記しています。</p>
+    </aside>
   </section>
   <!-- 10 -->
   <!-- 4P -->
-  <section class="slide" id="s4p">
+  <section class="slide" id="s4p" data-min="1.0">
     <div class="copy">
       <div class="kicker reveal">00 4Pで見る魅力</div>
       <h2 class="reveal">4つのPで見ると、<br>魅力の核は「海外に出る道」と<br>「数字で確かめられる待遇」</h2>
@@ -357,8 +406,14 @@
       <div class="src reveal"><span class="tag analysis">分析</span>魅力の核はレポートの分析。各項目の出典と区分は、開いたマスの中に表示</div>
     </div>
     <div class="grid4 interactive" aria-live="polite"></div>
+    <aside class="notes">
+      <p>4つのPで整理します。理念は「挑戦・チームワーク・結果」、いまは稼ぐ力の立て直しの局面。</p>
+      <p>仕事は売上の92%が空調で、入口はOPEN採用とWILL採用の2つ。</p>
+      <p>人は平均41.2歳・勤続16.6年で、定期のローテーションはありません。</p>
+      <p>魅力の核は、海外に出る道と、数字で確かめられる待遇(分析)。待遇の数字は次のスライドで。</p>
+    </aside>
   </section>
-  <section class="slide chart-slide" id="s10">
+  <section class="slide chart-slide" id="s10" data-min="1.0">
     <div class="copy">
       <div class="kicker reveal">10 働く人にとって</div>
       <h2 class="h2s reveal">若いうちに海外に出る道があり、<br>働く条件も数字で確かめられる</h2>
@@ -376,9 +431,14 @@
       <div class="tile unknown"><div class="k">残業時間・有給取得率</div><div class="v">公式値は確認できず</div><div class="n">面談やOB・OG訪問で聞きたい点</div></div>
     </div>
     <div class="src reveal"><span class="tag fact">事実</span>研修: 公式の採用ページ。給与・育休: 有価証券報告書 第123期。初任給・休日: 公式の募集要項(いずれも画面で確認)</div>
+    <aside class="notes">
+      <p>海外拠点実践研修は、1999年からの累計で503名。人形1つが10人です。</p>
+      <p>平均年間給与896.5万円、初任給30.0万円(学部卒)、男性育休98.1%、年間休日124日。有報と募集要項を画面で確認した事実です。</p>
+      <p>残業の公式値は見つかりませんでした。説明会で聞きたい点です。</p>
+    </aside>
   </section>
   <!-- 11 -->
-  <section class="slide chart-slide" id="s11">
+  <section class="slide chart-slide" id="s11" data-min="1.0">
     <div class="copy">
       <div class="kicker reveal">11 次の計画 FUSION30(2026〜2030年度)</div>
       <h2 class="h2s reveal">次の計画は、機器を売る会社から<br>「ソリューション」で稼ぐ会社への転換</h2>
@@ -393,9 +453,14 @@
       <svg class="invest interactive" role="img" aria-label="設備投資1.3兆円、研究開発・デジタル1.2兆円、M&amp;A 5,000億円以上"></svg>
     </div>
     <div class="src reveal"><span class="tag news">報道</span>マイナビニュース(2026年5月14日)。斜線は目標。M&amp;Aの点線の枠は「以上」。2030年度の売上の目標額は確認できず</div>
+    <aside class="notes">
+      <p>次の計画FUSION30は、機器の売り切りから「ソリューション」で稼ぐ会社への転換です。</p>
+      <p>空調事業に占めるソリューションの比率を、28%から2030年度に40%へ。</p>
+      <p>5年間の投資は、設備1.3兆円、研究開発・デジタル1.2兆円、M&A 5,000億円以上(報道)。</p>
+    </aside>
   </section>
   <!-- 12 -->
-  <section class="slide" id="s12">
+  <section class="slide" id="s12" data-min="0.75">
     <canvas class="stage" width="1920" height="1080" aria-label="データセンターの断面の3D。冷気がサーバーを通って熱くなり、奥へ抜ける"></canvas>
     <div class="copy">
       <div class="kicker reveal">12 伸びしろ</div>
@@ -416,9 +481,13 @@
         <div>3D: 説明のための模式図(ラックは一般的な寸法で作った簡略モデル)</div>
       </div>
     </div>
+    <aside class="notes">
+      <p>伸びしろの本命は、AIを支えるデータセンターの冷却です。北米向けの売上約1,000億円を3倍以上にする目標(報道)。</p>
+      <p>空冷と液冷を切り替えると、空気で運ぶ熱の量の違いが見えます。</p>
+    </aside>
   </section>
   <!-- 13 -->
-  <section class="slide" id="s13">
+  <section class="slide" id="s13" data-min="0.75">
     <canvas class="stage" width="1160" height="1080" aria-label="室外機から引いて、地球儀とデータセンターが映る3D"></canvas>
     <div class="spots">
       <div class="spot"><small data-ref="s01"></small>空調に絞った強み</div>
@@ -435,10 +504,14 @@
       <div class="q"><b>Q3</b>ソリューションへの転換で、新卒の職種や配属の人数は変わるか</div>
       <div class="src reveal">問いは調査レポートの「確認」から。3D: 説明のための模式図</div>
     </div>
+    <aside class="notes">
+      <p>まとめです。空調に絞った強みで5兆円企業になりました。次の10年の勝負は、利益率の壁を越えられるか。</p>
+      <p>最後に、説明会や面談で確かめたい問いを3つ挙げます(読み上げる)。</p>
+    </aside>
   </section>
 
   <!-- おわりに -->
-  <section class="slide" id="end">
+  <section class="slide" id="end" data-min="0.25">
     <div class="copy">
       <div class="kicker reveal">00 おわりに</div>
       <h2 class="reveal">ご清聴<br>ありがとうございました</h2>
@@ -466,6 +539,9 @@
         <p>ロゴと製品写真は、ダイキン工業の公式サイトから。同社の<b>サイトご利用条件</b>(daikin.co.jp/policy)に従い、個人の企業研究として非公開で使っています。3Dモデルは写真を参考に Blender で作った簡略モデル、地図は Natural Earth(world-atlas)です。</p>
       </div>
     </div>
+    <aside class="notes">
+      <p>ご清聴ありがとうございました。出典と画像の扱いは、このスライドにまとめています。質問があればどうぞ。</p>
+    </aside>
   </section>
 
   <div id="disclaimer">個人の企業研究資料です。ダイキン工業株式会社とは関係ありません。ロゴ・写真の権利は同社に帰属します。</div>

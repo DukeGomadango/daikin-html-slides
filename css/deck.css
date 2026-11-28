@@ -97,3 +97,9 @@ body.small .chart-tip { font-size: 30px; }
   #rotate button { font: inherit; font-size: 16px; padding: 8px 22px; border-radius: 999px; border: 2px solid #fff; background: none; color: #fff; }
 }
 @keyframes turn { 0%, 30% { transform: rotate(0); } 60%, 100% { transform: rotate(-90deg); } }
+
+/* スピーカーノート(発表者ビューだけに出す) */
+.notes { display: none; }
+body.preview #disclaimer, body.preview #navbtns, body.preview #page, body.preview #progress, body.preview #rotate { display: none !important; }
+body.preview { pointer-events: none; }
+body.preview .slide { transition: none; }

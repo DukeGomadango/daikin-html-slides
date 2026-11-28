@@ -34,6 +34,7 @@ const parser = loadDefaultJapaneseParser();
 const JA = /[぀-ヿ㐀-鿿]/;
 const SKIP = 'svg, canvas, script, style, button.year, #people, #sales';
 function phrase(root) {
+  if (!(root instanceof Node)) return;
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
   const list = [];
   while (walker.nextNode()) {
@@ -52,7 +53,7 @@ function phrase(root) {
 // スライドの中身は後からJSで書き換わる(カードやパネル)ので、追加された分も区切る
 const mo = new MutationObserver((records) => {
   mo.disconnect();
-  records.forEach((r) => r.addedNodes.forEach((n) => { if (n.nodeType === 1 || n.nodeType === 3) phrase(n.nodeType === 3 ? n.parentNode : n); }));
+  records.forEach((r) => r.addedNodes.forEach((n) => { const el = n.nodeType === 3 ? n.parentNode : n; if (el?.isConnected && el.nodeType === 1) phrase(el); }));
   watch();
 });
 const watch = () => mo.observe(deck, { childList: true, subtree: true });

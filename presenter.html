@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>発表者ビュー — ダイキン工業</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #0b1a2e; --panel: #12263f; --line: #24405f; --ink: #e8f1fa; --muted: #8fa7c0; --blue: #39b4f0; --ok: #4cc38a; --warn: #f0b23c; --bad: #f06a5a; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; }
+  body { background: var(--bg); color: var(--ink); font-family: "Noto Sans JP", sans-serif; display: grid; grid-template-rows: auto 1fr auto; }
+  button { font: inherit; cursor: pointer; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); padding: 8px 18px; }
+  button:hover { border-color: var(--blue); }
+  button.primary { background: var(--blue); border-color: var(--blue); color: #04121f; font-weight: 700; }
+
+  header { display: flex; align-items: center; gap: 28px; padding: 14px 24px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  .clock { display: flex; flex-direction: column; }
+  .clock .k { font-size: 13px; color: var(--muted); }
+  .clock .v { font-size: 34px; font-weight: 900; font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .pace .v.ok { color: var(--ok); } .pace .v.warn { color: var(--warn); } .pace .v.bad { color: var(--bad); }
+  header .spacer { flex: 1; }
+  header .btns { display: flex; gap: 8px; }
+
+  main { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 24px; padding: 20px 24px; min-height: 0; }
+  .now { display: flex; flex-direction: column; min-height: 0; }
+  .now .meta { font-size: 15px; color: var(--muted); }
+  .now h1 { font-size: 30px; line-height: 1.35; margin: 6px 0 12px; }
+  .slidebar { height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; margin-bottom: 6px; }
+  .slidebar i { display: block; height: 100%; width: 0; background: var(--ok); transition: width .3s linear, background .3s; }
+  .slidebar i.over { background: var(--bad); }
+  .slidetime { font-size: 14px; color: var(--muted); margin-bottom: 14px; font-variant-numeric: tabular-nums; }
+  .notes { overflow: auto; padding-right: 8px; }
+  .notes p { font-size: 22px; line-height: 1.7; margin-bottom: 12px; padding-left: 18px; position: relative; word-break: auto-phrase; }
+  .notes p::before { content: ""; position: absolute; left: 0; top: .75em; width: 7px; height: 7px; border-radius: 50%; background: var(--blue); }
+
+  .next { display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+  .next .k { font-size: 15px; color: var(--muted); }
+  .frame { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: #000; }
+  .frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; pointer-events: none; }
+  .frame .end { position: absolute; inset: 0; display: none; place-items: center; color: var(--muted); font-size: 20px; background: var(--panel); }
+  .frame.last .end { display: grid; }
+  .next .title { font-size: 18px; font-weight: 700; }
+  .nav { display: flex; gap: 10px; margin-top: 8px; }
+  .nav button { flex: 1; font-size: 20px; padding: 14px; }
+
+  footer { padding: 8px 24px 12px; font-size: 13px; color: var(--muted); display: flex; gap: 18px; flex-wrap: wrap; }
+  footer .warn { color: var(--warn); }
+  .dots { display: flex; gap: 4px; padding: 0 24px 10px; }
+  .dots i { flex: 1; height: 6px; border-radius: 3px; background: var(--line); }
+  .dots i.done { background: #2f6a96; } .dots i.cur { background: var(--blue); }
+</style>
+</head>
+<body>
+<header>
+  <div class="clock"><span class="k">経過</span><span class="v" id="elapsed">0:00</span></div>
+  <div class="clock"><span class="k">残り(15分)</span><span class="v" id="remain">15:00</span></div>
+  <div class="clock pace"><span class="k">予定との差</span><span class="v ok" id="pace">±0:00</span></div>
+  <div class="spacer"></div>
+  <div class="btns">
+    <button id="toggle" class="primary">タイマー開始</button>
+    <button id="reset">リセット</button>
+    <button id="open">スライドを開く</button>
+  </div>
+</header>
+<main>
+  <section class="now">
+    <div class="meta" id="meta">— / —</div>
+    <h1 id="title">読み込み中…</h1>
+    <div class="slidebar"><i id="bar"></i></div>
+    <div class="slidetime" id="slidetime"></div>
+    <div class="notes" id="notes"></div>
+  </section>
+  <section class="next">
+    <div class="k">次のスライド</div>
+    <div class="frame" id="frame"><iframe id="preview" title="次のスライドのプレビュー" tabindex="-1"></iframe><div class="end">これが最後のスライドです</div></div>
+    <div class="title" id="nextTitle"></div>
+    <div class="nav"><button id="prev">← 前へ</button><button id="next" class="primary">次へ →</button></div>
+  </section>
+</main>
+<div>
+  <div class="dots" id="dots"></div>
+  <footer>
+    <span>← → / Space でページ送り(スライドのウィンドウも一緒に進む)</span>
+    <span>T でタイマー開始・一時停止</span>
+    <span id="status"></span>
+  </footer>
+</div>
+<script type="module" src="js/presenter.js"></script>
+</body>
+</html>
