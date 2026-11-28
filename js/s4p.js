@@ -37,6 +37,7 @@ const home = (i) => ({ left: (i % 2) * (TW + GAP), top: Math.floor(i / 2) * (TH 
 const tiles = P.map((p, i) => {
   const el = document.createElement('button');
   el.className = 'ptile';
+  el.dataset.label = `${p.key}(${p.ja})`;
   el.style.setProperty('--c', p.color);
   el.setAttribute('aria-expanded', 'false');
   el.innerHTML = `

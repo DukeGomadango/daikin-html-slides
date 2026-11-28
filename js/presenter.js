@@ -82,6 +82,7 @@ function render(i) {
 /* ---------- スライド本体とのやり取り ---------- */
 let linked = false;
 channel.addEventListener('message', ({ data }) => {
+  if (data.type === 'controls') { if (data.i === cur) renderControls(data); return; }
   if (data.type !== 'at') return;
   linked = true;
   $('status').textContent = '';
@@ -105,4 +106,20 @@ addEventListener('keydown', (e) => {
   if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); go(cur + 1); }
   if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); go(cur - 1); }
   if (e.key === 't' || e.key === 'T') (running ? pause() : start());
+});
+
+/* ---------- このスライドの操作(スライド側のボタンを、ここから押す) ---------- */
+function renderControls({ items, rotate }) {
+  $('ctl').innerHTML = items.length
+    ? items.map((c, k) => `<button data-k="${k}" class="${c.on ? 'on' : ''}">${c.label.replace(/</g, '&lt;')}</button>`).join('')
+    : '<span class="none">このスライドにボタンはありません</span>';
+  $('rot').hidden = !rotate;
+}
+$('ctl').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-k]');
+  if (b) channel.postMessage({ type: 'press', i: cur, k: Number(b.dataset.k) });
+});
+$('rot').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-dir]');
+  if (b) channel.postMessage({ type: 'rotate', i: cur, dir: Number(b.dataset.dir) });
 });

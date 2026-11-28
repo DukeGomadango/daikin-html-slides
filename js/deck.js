@@ -48,13 +48,54 @@ export function startDeck() {
     document.getElementById('page').textContent = `${current + 1} / ${slides.length}`;
     history.replaceState(null, '', `#${current + 1}`);
     channel?.postMessage({ type: 'at', i: current, n: slides.length });
+    // 登場のアニメーションで見えてくるボタンがあるので、少し後にも送る
+    sendControls(); [800, 1800, 3500].forEach((t) => setTimeout(sendControls, t));
   }
 
   // 発表者ビューから「このページへ」が来たら移る。開いたときは今のページを返す
   channel?.addEventListener('message', ({ data }) => {
     if (data.type === 'goto') show(data.i);
-    if (data.type === 'hello') channel.postMessage({ type: 'at', i: current, n: slides.length });
+    if (data.type === 'hello') { channel.postMessage({ type: 'at', i: current, n: slides.length }); sendControls(); }
+    // 発表者ビューで押したボタンを、こちらの同じボタンとして押す
+    if (data.type === 'press' && data.i === current) {
+      const el = controlsOf(slides[current])[data.k];
+      if (el) { el.focus({ preventScroll: true }); el.click(); }
+    }
+    // 3Dを回す(orbit-drag.js が canvas に付けた操作を使う)
+    if (data.type === 'rotate' && data.i === current) {
+      const orbit = slides[current].querySelector('canvas')?.__orbit;
+      if (orbit) (data.dir ? orbit.nudge(data.dir) : orbit.reset());
+    }
   });
+
+  // 今のスライドにある「押せるもの」を集めて、発表者ビューへ送る(見えているボタンだけ)
+  function controlsOf(slide) {
+    return [...slide.querySelectorAll('button, [role="button"]')].filter((el) => !el.closest('.notes') && shown(el, slide));
+  }
+  // スライドの中で見えているか。スライド自体のフェード(切り替えの途中)は見ない
+  function shown(el, slide) {
+    for (let n = el; n && n !== slide; n = n.parentElement) {
+      const cs = getComputedStyle(n);
+      if (cs.display === 'none' || parseFloat(cs.opacity) === 0) return false;
+    }
+    return true;
+  }
+  const labelOf = (el) => (el.dataset.label || el.getAttribute('aria-label') || el.querySelector('.n')?.textContent || el.textContent)
+    .replace(/\s+/g, ' ').trim().slice(0, 28);
+  const isOn = (el) => el.getAttribute('aria-pressed') === 'true' || el.getAttribute('aria-expanded') === 'true' || el.classList.contains('on');
+  function sendControls() {
+    if (!channel || current < 0) return;
+    const slide = slides[current];
+    channel.postMessage({
+      type: 'controls', i: current,
+      items: controlsOf(slide).map((el) => ({ label: labelOf(el), on: isOn(el) })),
+      rotate: !!slide.querySelector('canvas')?.__orbit,
+    });
+  }
+  // ボタンの押された状態や、後から作られるボタンの変化を拾って送り直す(まとめて0.15秒後に1回)
+  let ctlTimer = 0;
+  const resend = () => { clearTimeout(ctlTimer); ctlTimer = setTimeout(sendControls, 150); };
+  if (channel) new MutationObserver(resend).observe(deck, { subtree: true, childList: true, attributes: true, attributeFilter: ['aria-pressed', 'aria-expanded', 'class'] });
   const openPresenter = () => window.open('presenter.html', 'daikin-presenter', 'width=1400,height=860');
 
   const onInteractive = (el) => el?.closest?.('.interactive, input, button');

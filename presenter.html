@@ -47,7 +47,14 @@
   .nav { display: flex; gap: 10px; margin-top: 8px; }
   .nav button { flex: 1; font-size: 20px; padding: 14px; }
 
-  footer { padding: 8px 24px 12px; font-size: 13px; color: var(--muted); display: flex; gap: 18px; flex-wrap: wrap; }
+  .ctl { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; min-height: 0; overflow: auto; }
+  .ctl .k small { color: var(--muted); font-size: 12px; }
+  .ctl-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+  .ctl-btns button { font-size: 15px; padding: 7px 14px; }
+  .ctl-btns button.on { background: #1d4a6e; border-color: var(--blue); color: #fff; }
+  .ctl .none { font-size: 14px; color: var(--muted); }
+  [hidden] { display: none !important; }
+    footer { padding: 8px 24px 12px; font-size: 13px; color: var(--muted); display: flex; gap: 18px; flex-wrap: wrap; }
   footer .warn { color: var(--warn); }
   .dots { display: flex; gap: 4px; padding: 0 24px 10px; }
   .dots i { flex: 1; height: 6px; border-radius: 3px; background: var(--line); }
@@ -79,6 +86,13 @@
     <div class="frame" id="frame"><iframe id="preview" title="次のスライドのプレビュー" tabindex="-1"></iframe><div class="end">これが最後のスライドです</div></div>
     <div class="title" id="nextTitle"></div>
     <div class="nav"><button id="prev">← 前へ</button><button id="next" class="primary">次へ →</button></div>
+    <div class="ctl">
+      <div class="k">このスライドの操作 <small>(押すとスライド側も同じく動く)</small></div>
+      <div class="ctl-btns" id="ctl"></div>
+      <div class="ctl-btns" id="rot" hidden>
+        <button data-dir="-1">⟲ 左へ回す</button><button data-dir="0">正面に戻す</button><button data-dir="1">右へ回す ⟳</button>
+      </div>
+    </div>
   </section>
 </main>
 <div>

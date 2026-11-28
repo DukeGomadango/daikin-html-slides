@@ -18,6 +18,7 @@ CHAPTERS.forEach((c, i) => {
   const pages = c.ids.map(pageOf);
   const b = document.createElement('button');
   b.className = 'chapter';
+  b.dataset.label = `${i + 1}. ${c.q}`;
   b.innerHTML = `<span class="dot">${i + 1}</span><span class="pages">${pages[0]}〜${pages[pages.length - 1]}枚目</span>
     <span class="q">${c.q}</span><span class="a">${c.a}</span>`;
   b.addEventListener('click', () => { location.hash = `#${pages[0]}`; });

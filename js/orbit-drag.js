@@ -33,7 +33,7 @@ export function orbitDrag(canvas, { pitchMin = -0.35, pitchMax = 0.5, yawMax = I
   canvas.addEventListener('click', (e) => { if (moved > 6) { e.stopImmediatePropagation(); e.preventDefault(); } }, true);
 
   const base = new THREE.Vector3(), off = new THREE.Vector3(), sph = new THREE.Spherical();
-  return {
+  const api = {
     get dragged() { return moved > 6; },
     // 毎フレーム: 慣性で少し回ってから止まる
     update(dt) {
@@ -69,5 +69,9 @@ export function orbitDrag(canvas, { pitchMin = -0.35, pitchMax = 0.5, yawMax = I
       };
       tick();
     },
+    // 発表者ビューのボタンから回す(dir: -1 で左、1 で右。慣性で約0.5ラジアン回る)
+    nudge(dir) { vYaw = -dir * 1.6; },
   };
+  canvas.__orbit = api;
+  return api;
 }
