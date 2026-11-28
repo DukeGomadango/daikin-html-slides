@@ -14,7 +14,8 @@ body { font-family: "Noto Sans JP", sans-serif; color: var(--navy); }
 
 /* 1920x1080 で作り、画面に合わせて縮小 */
 #deck {
-  position: absolute; top: 50%; left: 50%;
+  /* fixed にする: absolute だと、縮小前の1920px幅に合わせてスマホが画面を広げてしまう */
+  position: fixed; top: 50%; left: 50%;
   width: 1920px; height: 1080px;
   transform-origin: center;
   background: linear-gradient(135deg, var(--sky-1) 0%, var(--sky-2) 100%);
@@ -63,3 +64,36 @@ body { font-family: "Noto Sans JP", sans-serif; color: var(--navy); }
 canvas.grab { cursor: grab; touch-action: none; }
 canvas.grabbing { cursor: grabbing; }
 #s01 .photo { pointer-events: none; }
+
+/* ===== 文節で改行(BudouX が <wbr> を入れた要素) ===== */
+.bx { word-break: keep-all; overflow-wrap: anywhere; }
+h1, h2, h3 { text-wrap: balance; }
+p, .lead { text-wrap: pretty; }
+
+/* ===== スマホ・タブレット ===== */
+#navbtns { display: none; position: absolute; right: 170px; bottom: 14px; z-index: 25; gap: 18px; }
+#navbtns button {
+  width: 96px; height: 96px; border-radius: 50%; border: none; cursor: pointer;
+  background: rgba(255,255,255,.92); color: var(--blue); font-size: 64px; line-height: 1; font-weight: 700;
+  box-shadow: 0 6px 18px rgba(11,37,69,.18);
+}
+body.touch #navbtns { display: flex; }
+body.touch #page { bottom: 40px; }
+
+/* 縮小が強い画面では、小さい文字を底上げする */
+body.small .src { font-size: 24px; }
+body.small .tag { font-size: 21px; }
+body.small #disclaimer { font-size: 22px; }
+body.small .chart-tip { font-size: 30px; }
+
+/* 縦向きのスマホには、横向きを案内する */
+#rotate { display: none; }
+@media (orientation: portrait) and (max-width: 820px) {
+  #rotate:not(.dismissed) {
+    display: flex; position: fixed; inset: 0; z-index: 100; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
+    background: rgba(11,37,69,.88); color: #fff; font-size: 20px; font-weight: 700; text-align: center; padding: 30px;
+  }
+  #rotate .phone { width: 46px; height: 80px; border: 4px solid #fff; border-radius: 10px; animation: turn 2.4s ease-in-out infinite; }
+  #rotate button { font: inherit; font-size: 16px; padding: 8px 22px; border-radius: 999px; border: 2px solid #fff; background: none; color: #fff; }
+}
+@keyframes turn { 0%, 30% { transform: rotate(0); } 60%, 100% { transform: rotate(-90deg); } }

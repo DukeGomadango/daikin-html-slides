@@ -5,6 +5,8 @@ export function makeTip(slide) {
   el.className = 'chart-tip';
   el.setAttribute('role', 'status');
   slide.appendChild(el);
+  // タッチでは、次にどこかを触ったら消す(タップした場所に出し直すのは mobile.js)
+  slide.addEventListener('pointerdown', (e) => { if (e.pointerType === 'touch') el.style.opacity = 0; }, true);
   return {
     show(e, html) {
       const rect = slide.getBoundingClientRect();

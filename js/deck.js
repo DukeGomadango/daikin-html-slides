@@ -22,6 +22,8 @@ export function startDeck() {
   function fit() {
     const s = Math.min(innerWidth / 1920, innerHeight / 1080);
     deck.style.transform = `translate(-50%, -50%) scale(${s})`;
+    // 小さく縮む画面(スマホ)では、出典などの小さい文字を少し大きくする
+    document.body.classList.toggle('small', s < 0.55);
   }
   addEventListener('resize', fit);
   fit();
@@ -60,6 +62,10 @@ export function startDeck() {
     if (onInteractive(e.target)) return;
     show(current + (e.clientX > innerWidth / 2 ? 1 : -1));
   });
+
+  // ページ送りのボタン(タッチ端末で表示)
+  document.querySelector('#navbtns .prev').addEventListener('click', () => show(current - 1));
+  document.querySelector('#navbtns .next').addEventListener('click', () => show(current + 1));
 
   const fromHash = () => (parseInt(location.hash.slice(1), 10) || 1) - 1;
   addEventListener('hashchange', () => show(fromHash()));

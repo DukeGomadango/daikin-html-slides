@@ -17,7 +17,8 @@
     "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
     "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.13.0/+esm",
     "d3": "https://cdn.jsdelivr.net/npm/d3@7.9.0/+esm",
-    "topojson-client": "https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/+esm"
+    "topojson-client": "https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/+esm",
+    "budoux": "https://cdn.jsdelivr.net/npm/budoux@0.10.4/+esm"
   }
 }
 </script>
@@ -221,7 +222,7 @@
         <div class="seg" role="listitem" tabindex="0" data-key="other"><i style="background:#7a5bc7"></i><span>その他(油機・特機・電子)</span><span class="cells"></span><span class="share"></span></div>
       </div>
       <div class="metric-note reveal" aria-live="polite"></div>
-      <div class="src reveal"><span class="tag fact">事実</span>2026年3月期 決算短信のセグメント別売上・営業利益 <span class="tag analysis">分析</span>構成比とマス数(四捨五入)。マスにカーソルを合わせると金額が出ます</div>
+      <div class="src reveal"><span class="tag fact">事実</span>2026年3月期 決算短信のセグメント別売上・営業利益 <span class="tag analysis">分析</span>構成比とマス数(四捨五入)。マスにカーソルを合わせる(スマホはタップする)と金額が出ます</div>
     </div>
     <svg class="waffle interactive" role="img" aria-label="100マスのうち、売上では92マスが空調・冷凍機、6マスが化学、2マスがその他"></svg>
   </section>
@@ -263,7 +264,7 @@
         <button class="region" role="listitem"><span class="n">中国</span><span class="b" style="--w:26%"></span><span class="v">4,719億円</span><span class="s">9.4%</span></button>
         <div class="region other" role="listitem"><span class="n">その他</span><span class="b" style="--w:21%"></span><span class="v">3,779億円</span><span class="s">7.5%</span></div>
       </div>
-      <div class="hint reveal">地域名にカーソルを合わせると、地球儀がその地域へ回ります。</div>
+      <div class="hint reveal">地域名にカーソルを合わせる(スマホはタップする)と、地球儀がその地域へ回ります。</div>
       <div class="src reveal"><span class="tag fact">事実</span>2026年3月期 決算短信の地域別売上 <span class="tag analysis">分析</span>構成比は金額から計算。決算説明資料の区分(米州など)とは違う可能性がある</div>
     </div>
   </section>
@@ -341,7 +342,7 @@
     <div class="head">
       <div class="kicker reveal">09 仕事の流れ</div>
       <h2 class="reveal">研究から販売・サービスまで、<br>1つの製品で仕事がつながっている</h2>
-      <div class="lead reveal">製品は④生産を通ると、図面(線)から実物に変わります。工程をクリックすると、社員紹介に出てくる仕事の例が見られます。</div>
+      <div class="lead reveal">製品は④生産を通ると、図面(線)から実物に変わります。工程を押すと、社員紹介に出てくる仕事の例が見られます。</div>
     </div>
     <aside class="panel interactive" aria-live="polite"></aside>
     <div class="foot src reveal"><span class="tag analysis">分析</span>業界共通の「量産品型」の流れ(研究・企画→開発・設計→調達→生産→販売→サービス)に当てはめた。社員紹介は30件のうち17件を読んだ範囲</div>
@@ -470,6 +471,16 @@
   <div id="disclaimer">個人の企業研究資料です。ダイキン工業株式会社とは関係ありません。ロゴ・写真の権利は同社に帰属します。</div>
   <div id="progress"></div>
   <div id="page"></div>
+  <div id="navbtns">
+    <button class="prev" aria-label="前のスライド">‹</button>
+    <button class="next" aria-label="次のスライド">›</button>
+  </div>
+</div>
+
+<div id="rotate" role="dialog" aria-label="画面の向きの案内">
+  <div class="phone" aria-hidden="true"></div>
+  <p>横向きにすると<br>見やすくなります</p>
+  <button>このまま見る</button>
 </div>
 
 <script type="module">
@@ -490,6 +501,7 @@ import './js/s12.js';
 import './js/s13.js';
 import './js/end.js';
 startDeck();
+import './js/mobile.js';
 </script>
 </body>
 </html>
