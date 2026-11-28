@@ -1,0 +1,15 @@
+{
+  "name": "daikin-html-slides",
+  "private": true,
+  "description": "ダイキン工業の企業研究スライド(HTML)。見た目の自動テストだけ Node を使う",
+  "scripts": {
+    "serve": "serve -l 5179 .",
+    "test:visual": "playwright test",
+    "test:visual:update": "playwright test --update-snapshots"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "serve": "^14.2.8"
+  },
+  "type": "module"
+}

@@ -15,3 +15,20 @@
 ```
 npx serve .
 ```
+
+スライドの画面で `P` を押すと、発表者ビュー(`presenter.html`)が別のウィンドウで開く。ノート・タイマー・予定との差・次のスライドが出て、ボタンや3Dの回転もここから操作できる。
+
+## 見た目の自動テスト
+
+全16枚(PC と スマホ横向き)と、スマホ縦向きの案内、発表者ビューのスクリーンショットを撮り、保存してある基準の画像と比べる。最初の1回だけ `npm install` が要る。
+
+```
+npm install
+npx playwright install chromium
+npm run test:visual
+```
+
+- 違いがあると失敗し、`npx playwright show-report` で「基準・今回・差分」を並べて見られる
+- 見た目を意図して変えたときは、`npm run test:visual:update` で基準の画像を撮り直してからコミットする
+- 毎回同じ絵になるよう、テストの中ではページの時計を止めて同じだけ進め、乱数も固定し、動きを減らす設定(reduced motion)で撮る
+- 基準の画像は Windows で撮ったもの(`tests/visual.spec.js-snapshots/*-win32.png`)。別の OS では撮り直しが要る

@@ -86,7 +86,19 @@ function reset() {
 
 function play() {
   reset();
-  const fast = reduceMotion;
+  // 動きを減らす設定のときは、完成形をそのまま出す。
+  // 長さ0のタイムラインだと GSAP が途中の to を描かず、3Dが透明のまま残ってしまうため
+  if (reduceMotion) {
+    gsap.set($('.intro-logo'), { opacity: 1, x: -660, y: -400, scale: 0.42 });
+    gsap.set($('.photo'), { opacity: 1, x: 0, clipPath: 'inset(100% 0% 0% 0%)' });
+    gsap.set(canvas, { opacity: 1, clipPath: 'inset(0% 0% 0% 0%)' });
+    gsap.set(slide.querySelectorAll('.reveal'), { opacity: 1, y: 0 });
+    $('#people').innerHTML = fmtPeople(104095);
+    $('#sales').innerHTML = fmtSales(50150);
+    spinning = true;
+    return;
+  }
+  const fast = false;
   tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
   tl
     // 1. ロゴが中央に出る
