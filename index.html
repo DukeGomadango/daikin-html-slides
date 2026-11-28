@@ -89,6 +89,31 @@
   /* 工程に寄っているあいだは、見出しと注記を隠して3Dとパネルを見せる */
   #s09 .head, #s09 .foot { transition: opacity .4s ease; }
   #s09.focused .head { opacity: 0; }
+
+  /* ===== 12枚目 ===== */
+  #s12 { padding: 0; }
+  #s12 .stage { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+  #s12 .copy {
+    position: absolute; left: 0; top: 0; bottom: 0; width: 860px; padding: 80px 60px 110px 120px;
+    background: linear-gradient(90deg, rgba(242,248,255,.97) 72%, rgba(242,248,255,0));
+  }
+  #s12 h2 { font-size: 56px; margin: 10px 0 18px; }
+  #s12 .sales b { white-space: nowrap; }
+  #s12 .lead { font-size: 28px; margin-bottom: 26px; }
+  #s12 .modes { display: flex; gap: 14px; margin-bottom: 14px; }
+  #s12 .btn {
+    font: inherit; font-size: 24px; font-weight: 700; padding: 10px 26px; border-radius: 999px; cursor: pointer;
+    border: 2px solid var(--blue); background: #fff; color: var(--blue);
+  }
+  #s12 .btn[aria-pressed="true"] { background: var(--blue); color: #fff; }
+  #s12 .mode-caption { font-size: 22px; line-height: 1.6; color: var(--ink-2); min-height: 72px; margin-bottom: 26px; }
+  #s12 .sales .k { font-size: 22px; color: var(--ink-2); margin-bottom: 8px; }
+  #s12 .sales .row { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; font-size: 26px; }
+  #s12 .sales .lbl { width: 56px; color: var(--muted); font-size: 22px; }
+  #s12 .sales .bar { display: inline-block; height: 30px; border-radius: 0 6px 6px 0; }
+  #s12 .sales .bar.now { background: var(--blue); }
+  #s12 .sales .bar.goal { border: 3px dashed var(--blue); background: repeating-linear-gradient(45deg, rgba(0,151,224,.12) 0 8px, transparent 8px 16px); }
+  #s12 .src { margin-top: 22px; font-size: 18px; }
   #s09.focused .foot { visibility: hidden; }   /* .foot は GSAP が opacity を直接書くので visibility で隠す */
 </style>
 </head>
@@ -140,7 +165,29 @@
   </section>
   <section class="slide todo" id="s10"><div class="kicker">10</div><h2>若いうちに海外に出る道があり、働く条件も数字で確かめられる</h2><div class="placeholder">D3 アイソタイプと数値タイル(準備中)</div></section>
   <section class="slide todo" id="s11"><div class="kicker">11</div><h2>次の計画は、機器を売る会社から「ソリューション」で稼ぐ会社への転換である</h2><div class="placeholder">D3 推移と投資の面積図(準備中)</div></section>
-  <section class="slide todo" id="s12"><div class="kicker">12</div><h2>伸びしろの本命は、AIを支えるデータセンターの冷却である</h2><div class="placeholder">3D データセンターの気流(準備中)</div></section>
+  <!-- 12 -->
+  <section class="slide" id="s12">
+    <canvas class="stage" width="1920" height="1080" aria-label="データセンターの断面の3D。冷気がサーバーを通って熱くなり、奥へ抜ける"></canvas>
+    <div class="copy">
+      <div class="kicker reveal">12 伸びしろ</div>
+      <h2 class="reveal">伸びしろの本命は、<br>AIを支えるデータセンターの冷却</h2>
+      <div class="lead reveal">サーバーは動くほど熱を出し、冷やし続けないと止まります。空調の会社にとって、新しく大きな売り先です。</div>
+      <div class="modes interactive reveal">
+        <button class="btn" data-mode="air" aria-pressed="true">空気で冷やす</button>
+        <button class="btn" data-mode="liquid" aria-pressed="false">液体で冷やす</button>
+      </div>
+      <div class="mode-caption reveal" aria-live="polite"></div>
+      <div class="sales reveal">
+        <div class="k">北米のデータセンター向けの売上</div>
+        <div class="row"><span class="lbl">いま</span><span class="bar now"></span><b>約1,000億円</b></div>
+        <div class="row"><span class="lbl">目標</span><span class="bar goal"></span><b>3倍以上</b></div>
+      </div>
+      <div class="src reveal">
+        <div><span class="tag news">報道</span>北米データセンター向け約1,000億円・3倍以上の目標、米国の開発試験設備(約254億円、2027年稼働予定)、Chilldyne の買収(2025年11月): マイナビニュース、モノイスト</div>
+        <div>3D: 説明のための模式図(ラックは一般的な寸法で作った簡略モデル)</div>
+      </div>
+    </div>
+  </section>
   <section class="slide todo" id="s13"><div class="kicker">13</div><h2>空調に絞った強みで、利益率の壁を越えられるかが次の10年の勝負である</h2><div class="placeholder">3D まとめ(準備中)</div></section>
 
   <div id="disclaimer">個人の企業研究資料です。ダイキン工業株式会社とは関係ありません。ロゴ・写真の権利は同社に帰属します。</div>
@@ -152,6 +199,7 @@
 import { startDeck } from './js/deck.js';
 import './js/s01.js';
 import './js/s09.js';
+import './js/s12.js';
 startDeck();
 </script>
 </body>
