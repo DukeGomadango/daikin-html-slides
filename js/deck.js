@@ -59,7 +59,9 @@ export function startDeck() {
     // 発表者ビューで押したボタンを、こちらの同じボタンとして押す
     if (data.type === 'press' && data.i === current) {
       const el = controlsOf(slides[current])[data.k];
-      if (el) { el.focus({ preventScroll: true }); el.click(); }
+      // 5枚目の地域のように「カーソルを合わせると動く」ボタンもあるので、その合図も送る。
+      // focus は、このウィンドウが前面にないと focus イベントが来ないので、それだけには頼らない
+      if (el) { el.dispatchEvent(new PointerEvent('pointerenter')); el.focus({ preventScroll: true }); el.click(); }
     }
     // 3Dを回す(orbit-drag.js が canvas に付けた操作を使う)
     if (data.type === 'rotate' && data.i === current) {
@@ -70,15 +72,13 @@ export function startDeck() {
 
   // 今のスライドにある「押せるもの」を集めて、発表者ビューへ送る(見えているボタンだけ)
   function controlsOf(slide) {
-    return [...slide.querySelectorAll('button, [role="button"]')].filter((el) => !el.closest('.notes') && shown(el, slide));
+    return [...slide.querySelectorAll('button, [role="button"]')].filter((el) => !el.closest('.notes') && shown(el));
   }
-  // スライドの中で見えているか。スライド自体のフェード(切り替えの途中)は見ない
-  function shown(el, slide) {
-    for (let n = el; n && n !== slide; n = n.parentElement) {
-      const cs = getComputedStyle(n);
-      if (cs.display === 'none' || parseFloat(cs.opacity) === 0) return false;
-    }
-    return true;
+  // 押せる状態か。透明度では判定しない(登場や切り替えのアニメーションの途中で、一覧の数が増減してしまうため)。
+  // 表示されていないもの(display: none)と、押せないようにしてあるもの(pointer-events: none。閉じたパネルなど)だけを外す
+  function shown(el) {
+    const cs = getComputedStyle(el);
+    return cs.display !== 'none' && cs.pointerEvents !== 'none' && el.getClientRects().length > 0;
   }
   const labelOf = (el) => (el.dataset.label || el.getAttribute('aria-label') || el.querySelector('.n')?.textContent || el.textContent)
     .replace(/\s+/g, ' ').trim().slice(0, 28);

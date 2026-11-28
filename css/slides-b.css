@@ -202,7 +202,7 @@
 #end .cards { position: absolute; right: 120px; top: 80px; width: 900px; display: flex; flex-direction: column; gap: 16px; }
 #end .card { background: #fff; border-radius: 20px; padding: 20px 28px; box-shadow: 0 8px 24px rgba(11,37,69,.08); }
 #end .card h3 { font-size: 28px; margin-bottom: 10px; }
-#end .card li { display: grid; grid-template-columns: 110px 1fr; align-items: start; }
+#end .card li { display: grid; grid-template-columns: 124px 1fr; align-items: start; }
 #end .card li .tag { justify-self: start; margin-top: 3px; }
 #end .card p, #end .card li { font-size: 20px; line-height: 1.6; color: var(--ink-2); }
 #end .card ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
