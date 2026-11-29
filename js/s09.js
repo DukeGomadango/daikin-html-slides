@@ -197,7 +197,8 @@ new GLTFLoader().load('assets/models/outdoor-unit.glb', (gltf) => {
   const lineMat = new THREE.LineBasicMaterial({ color: 0x0097e0 });
   solid.updateMatrixWorld(true);
   solid.traverse((o) => {
-    if (o.isMesh) {
+    // 中の部品(1枚目の分解図用の圧縮機・電装品箱・内側のフィン)は、線の姿では透けて見えてしまうので描かない
+    if (o.isMesh && !/^(Comp|Ctrl|Coil\w*Inner)/.test(o.name)) {
       const edges = new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry, 30), lineMat);
       edges.applyMatrix4(o.matrixWorld);
       wire.add(edges);

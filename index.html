@@ -44,6 +44,21 @@
     background: radial-gradient(ellipse at center, rgba(11,37,69,.22), transparent 70%);
   }
   #s01 .credit { position: absolute; right: 10px; bottom: 0; }
+  /* 分解図(「中を見る」) */
+  /* ボタンと注記は縦に積む(スマホでは注記の文字が大きくなり2行になるので、位置を決め打ちしない) */
+  #s01 .explode-box { position: absolute; left: 20px; right: 10px; bottom: 0; z-index: 3; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; pointer-events: none; }
+  #s01 .explode { pointer-events: auto; }
+  #s01 .parts { position: absolute; inset: 0; pointer-events: none; }
+  #s01 .part-label {
+    position: absolute; left: 0; top: 0; padding: 4px 12px; border-radius: 6px; white-space: nowrap;
+    font-size: 22px; font-weight: 700; color: var(--ink); background: rgba(255,255,255,.92);
+    border-left: 4px solid var(--blue); box-shadow: 0 2px 8px rgba(11,37,69,.12);
+    opacity: 0; transition: opacity .3s; translate: -50% -130%;
+  }
+  #s01 .part-label.show { opacity: 1; }
+  #s01 .explode-note { opacity: 0; transition: opacity .3s; }
+  #s01.exploded .explode-note { opacity: 1; }
+  #s01.exploded .credit { opacity: 0 !important; }
   #s01 .copy { position: absolute; left: 140px; top: 260px; width: 860px; }
   #s01 h1 { font-size: 84px; font-weight: 900; line-height: 1.2; margin: 18px 0 56px; letter-spacing: .01em; }
   #s01 h1 em { font-style: normal; color: var(--blue); }
@@ -184,6 +199,11 @@
       <div class="photo" role="img" aria-label="ビル用マルチエアコン VRV7 の室外機の写真"></div>
       <canvas class="stage" width="1800" height="1680" aria-label="室外機の3Dモデル(回転)"></canvas>
       <div class="credit src reveal">写真: ダイキン工業 公式サイト(VRV7)/ 3D: 写真を参考に作った簡略モデル</div>
+      <div class="parts" aria-hidden="true"></div>
+      <div class="explode-box">
+        <button class="pill explode reveal" aria-pressed="false" data-label="中を見る">中を見る</button>
+        <div class="explode-note src">中の部品は、一般的な室外機の構成をもとにした模式図です(実機の配置や形ではありません)</div>
+      </div>
     </div>
     <div class="copy">
       <div class="kicker reveal">企業研究 ダイキン工業 ─ 1924 → 2026</div>
@@ -201,6 +221,7 @@
       <p>最初に数字を2つ。創業時15人の町工場が、いまは従業員約10万4,000人、売上5兆150億円の会社。</p>
       <p>15人は、会長が創業100周年の式典で振り返った数字(二次情報)。売上と従業員は決算短信・有価証券報告書(事実)。</p>
       <p>今日は、この会社が何で大きくなり、いま何に挑んでいるかを15分で見ていきます。</p>
+      <p>(時間があれば)「中を見る」を押すと、室外機の外板が外れ、ファン・熱交換器・圧縮機・電装品箱が分かれて見えます。中の部品は一般的な構成の模式図です。</p>
     </aside>
   </section>
 
