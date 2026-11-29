@@ -17,6 +17,7 @@
     "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
     "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.13.0/+esm",
     "d3": "https://cdn.jsdelivr.net/npm/d3@7.9.0/+esm",
+    "d3-sankey": "https://cdn.jsdelivr.net/npm/d3-sankey@0.12.3/+esm",
     "topojson-client": "https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/+esm",
     "budoux": "https://cdn.jsdelivr.net/npm/budoux@0.10.4/+esm"
   }
@@ -319,6 +320,30 @@
       <p>2006年のOYLは約2,400億円台(資料で額が食い違う、二次情報)。2012年のグッドマンは総額37億ドル(公式リリース、事実)。</p>
     </aside>
   </section>
+  <!-- 売上の流れ(サンキー図) -->
+  <section class="slide chart-slide" id="sflow" data-min="0.75">
+    <div class="copy">
+      <div class="kicker reveal">06 売上の流れ</div>
+      <h2 class="h2s reveal">5兆円の売上のうち、<br>営業利益として残るのは8.3%</h2>
+    </div>
+    <svg class="sankey interactive" role="img" aria-label="2026年3月期の売上の流れ。地域別の売上が連結売上5兆150億円に集まり、事業別に分かれ、営業利益4,150億円と費用に分かれるサンキー図"></svg>
+    <div class="table-wrap"></div>
+    <div class="aside">
+      <div class="lead reveal">帯の太さが金額です。帯にカーソルを合わせる(スマホはタップする)と金額が、地域や事業を押すと内訳が出ます。</div>
+      <div class="toggle interactive reveal">
+        <button data-replay>流れをもう一度</button>
+        <button data-table aria-pressed="false">表で見る</button>
+      </div>
+      <div class="side reveal" aria-live="polite"></div>
+    </div>
+    <div class="src reveal"><span class="tag fact">事実</span>2026年3月期 決算短信の地域別売上・セグメント別売上と営業利益 <span class="tag analysis">分析</span>構成比・前期比・利益率、費用(売上−営業利益)は計算値。億円未満は四捨五入<br>
+      地域と事業は「連結売上」でつないだだけで、地域ごとの事業の内訳は資料にない。帯の営業利益はセグメントの合計で、連結との差1,400万円は内訳を確認できず</div>
+    <aside class="notes">
+      <p>5兆150億円の売上が、どこから来て、どこへ行くかを1枚にしました。左が地域、真ん中が事業、右が営業利益と費用です。</p>
+      <p>右の紺の帯が営業利益4,150億円。売上の8.3%で、残りの9割以上は費用です。この「残る割合」が、次のスライドからの課題です。</p>
+      <p>地域と事業は連結売上でつないだだけで、「米国の空調はいくら」という対応表は資料にありません。金額は決算短信(事実)、比率と費用は計算(分析)。</p>
+    </aside>
+  </section>
   <!-- 6 -->
   <section class="slide chart-slide" id="s06" data-min="1.0">
     <div class="copy">
@@ -566,6 +591,7 @@ import './js/agenda.js';
 import './js/s02.js';
 import './js/s03.js';
 import './js/s04-05.js';
+import './js/sflow.js';
 import './js/s06.js';
 import './js/s07.js';
 import './js/s08.js';

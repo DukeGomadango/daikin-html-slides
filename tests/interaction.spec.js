@@ -5,9 +5,9 @@
 // 時間は固定で待たず、状態が変わるのを expect で待つ(playwright.config.js で reducedMotion: 'reduce')。
 import { test, expect } from '@playwright/test';
 
-const N = 16;
+const N = 17;
 // 並び順(OUTLINE.md と index.html の <section> の順)
-const ORDER = ['s01', 'agenda', 's02', 's03', 's04', 's05', 's06', 's07', 's08', 's09', 's4p', 's10', 's11', 's12', 's13', 'end'];
+const ORDER = ['s01', 'agenda', 's02', 's03', 's04', 's05', 'sflow', 's06', 's07', 's08', 's09', 's4p', 's10', 's11', 's12', 's13', 'end'];
 const no = (id) => ORDER.indexOf(id) + 1;
 
 async function open(page, path = '/#1') {
@@ -109,7 +109,7 @@ test.describe('ページ送り', () => {
     await open(page);
     const [popup] = await Promise.all([page.waitForEvent('popup'), page.keyboard.press('p')]);
     await expect(popup).toHaveURL(/\/presenter(\.html)?$/);
-    await expect(popup.locator('#meta')).toHaveText(/^1 \/ 16/);
+    await expect(popup.locator('#meta')).toHaveText(/^1 \/ 17/);
   });
 });
 
@@ -148,7 +148,7 @@ test.describe('スライドの中のボタン', () => {
   });
 
   test('2枚目(アジェンダ): 章を押すと、その章の最初のスライドへ飛ぶ', async ({ page }) => {
-    const firsts = ['s02', 's04', 's06', 's09', 's11'];
+    const firsts = ['s02', 's04', 'sflow', 's09', 's11'];
     for (let k = 0; k < firsts.length; k++) {
       await open(page, `/#${no('agenda')}`);
       const chapter = slide(page, 'agenda').locator('.chapter').nth(k);
@@ -221,6 +221,30 @@ test.describe('スライドの中のボタン', () => {
     await s.getByRole('button', { name: 'もう一度見る' }).click();
     await expect(s.locator('.step.on')).toHaveCount(3);
     await expectAt(page, no('s05'));
+  });
+
+  test('売上の流れ(sflow): 事業を押すと内訳が出て、空いているところで戻る。表で見る', async ({ page }) => {
+    await open(page, `/#${no('sflow')}`);
+    const s = slide(page, 'sflow');
+    const title = s.locator('.side .title');
+    await expect(title).toHaveText('2026年3月期(連結)');
+    await s.getByRole('button', { name: '事業 化学の内訳' }).click();
+    await expect(title).toContainText('化学');
+    await expect(s.locator('.side')).toContainText('2,815億円');
+    await expectAt(page, no('sflow'));   // ノードを押してもページは送らない
+    await s.getByRole('button', { name: '地域 米国の内訳' }).click();
+    await expect(title).toHaveText('米国');
+    const box = await s.locator('svg.sankey').boundingBox();
+    await page.mouse.click(box.x + box.width * 0.32, box.y + 10);   // 図の左上の空いているところ(地域と連結売上の間)
+    await expect(title).toHaveText('2026年3月期(連結)');
+    const t = s.locator('[data-table]');
+    await t.click();
+    await expect(t).toHaveAttribute('aria-pressed', 'true');
+    await expect(s.locator('table.data')).toHaveCount(2);
+    await expect(s.locator('svg.sankey')).toBeHidden();
+    await reenter(page, no('sflow'));   // 出直すと図に戻る
+    await expect(t).toHaveAttribute('aria-pressed', 'false');
+    await expect(s.locator('svg.sankey')).toBeVisible();
   });
 
   test('売上・営業利益・利益率の切り替え(s06)', async ({ page }) => {

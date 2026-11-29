@@ -208,3 +208,36 @@
 #end .card ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
 #end .legend { font-size: 18px; color: var(--muted); margin-top: 10px; line-height: 2; }
 #end .pill { font-size: 24px; padding: 10px 26px; }
+
+/* 売上の流れ(サンキー図) */
+#sflow .copy { width: 1640px; }
+#sflow .sankey { position: absolute; left: 90px; top: 330px; width: 1300px; height: 600px; overflow: visible; }
+#sflow .sankey .link { fill: none; cursor: pointer; transition: stroke-opacity .2s; }
+#sflow .node .bar { shape-rendering: crispEdges; }
+#sflow .node.region, #sflow .node.segment { cursor: pointer; outline: none; }
+#sflow .node:focus-visible .bar { stroke: var(--blue); stroke-width: 4; }
+#sflow .node.selected .bar { stroke: var(--navy); stroke-width: 3; }
+#sflow .nlabel { font-size: 22px; fill: var(--ink-2); pointer-events: none;
+  paint-order: stroke; stroke: #eaf3fd; stroke-width: 6px; stroke-linejoin: round; }
+#sflow .nlabel .name { font-size: 26px; font-weight: 700; fill: var(--navy); }
+#sflow .nlabel .sub { font-size: 19px; fill: var(--muted); }
+#sflow .aside { position: absolute; left: 1440px; top: 300px; width: 380px; }
+#sflow .aside .lead { font-size: 22px; line-height: 1.6; margin-bottom: 18px; }
+#sflow .toggle { flex-wrap: wrap; margin-bottom: 26px; }
+#sflow .side { display: flex; flex-direction: column; gap: 18px; }
+#sflow .side .title { font-size: 30px; font-weight: 700; }
+#sflow .side .hint { font-size: 21px; color: var(--muted); line-height: 1.5; }
+#sflow .side .tile { border-top: 2px solid var(--line); padding-top: 10px; }
+#sflow .side .tile .k { font-size: 20px; color: var(--ink-2); }
+#sflow .side .tile .v { font-size: 46px; font-weight: 900; line-height: 1.2; font-variant-numeric: tabular-nums; }
+#sflow .side i { display: inline-block; width: 18px; height: 18px; border-radius: 4px; margin-right: 10px; vertical-align: -2px; }
+#sflow .table-wrap { display: none; position: absolute; left: 120px; top: 340px; width: 1260px; gap: 56px; align-items: flex-start; }
+#sflow.show-table .table-wrap { display: flex; }
+#sflow.show-table .sankey { display: none; }
+#sflow table.data { border-collapse: collapse; font-size: 24px; background: rgba(255,255,255,.6); }
+#sflow table.data th, #sflow table.data td { padding: 8px 22px; white-space: nowrap; text-align: right; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+#sflow table.data th { color: var(--muted); font-weight: 500; }
+#sflow table.data th:first-child, #sflow table.data td:first-child { text-align: left; }
+#sflow table.data tr.sum td { font-weight: 700; }
+#sflow .src { position: absolute; left: 120px; bottom: 76px; width: 1680px; font-size: 17px; }
+@media (prefers-reduced-motion: reduce) { #sflow .sankey .link { transition: none; } }
