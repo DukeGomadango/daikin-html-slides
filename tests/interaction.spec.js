@@ -147,6 +147,48 @@ test.describe('スライドの中のボタン', () => {
     await expect.poll(() => yawOf(page, 's01')).toBe(0);
   });
 
+  test('1枚目: 中を見るで分解し、組み立てるで戻る。出直すと組み立てた状態に戻る', async ({ page }) => {
+    await open(page);
+    const btn = slide(page, 's01').locator('.explode');
+    const stateOf = () => btn.evaluate((b) => b.__explode.state);
+    const labels = slide(page, 's01').locator('.part-label.show');
+    // 部品は読み込みのあとに作られる
+    await expect(slide(page, 's01').locator('.part-label')).toHaveCount(7, { timeout: 30_000 });
+    await expect(btn).toHaveAttribute('aria-pressed', 'false');
+    await expect(labels).toHaveCount(0);
+
+    await btn.click();
+    await expect(btn).toHaveAttribute('aria-pressed', 'true');
+    await expect(btn).toHaveText('組み立てる');
+    await expect(slide(page, 's01')).toHaveClass(/exploded/);
+    await expect.poll(async () => Object.values(await stateOf()).every((v) => v === 1)).toBe(true);
+    await expect(labels).toHaveCount(7);
+    await expectAt(page, 1);   // ボタンではページを送らない
+
+    // 分解したままでもドラッグで回せる
+    const box = await slide(page, 's01').locator('canvas').boundingBox();
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(box.x + box.width / 2 - 120, box.y + box.height / 2, { steps: 8 });
+    await page.mouse.up();
+    await expect.poll(() => yawOf(page, 's01')).not.toBe(0);
+    await expectAt(page, 1);
+
+    await btn.click();
+    await expect(btn).toHaveAttribute('aria-pressed', 'false');
+    await expect(btn).toHaveText('中を見る');
+    await expect.poll(async () => Object.values(await stateOf()).every((v) => v === 0)).toBe(true);
+    await expect(labels).toHaveCount(0);
+
+    // 分解したまま別のスライドへ行って戻ると、組み立てた状態から始まる
+    await btn.click();
+    await expect(btn).toHaveAttribute('aria-pressed', 'true');
+    await reenter(page, 1);
+    await expect(btn).toHaveAttribute('aria-pressed', 'false');
+    await expect.poll(async () => Object.values(await stateOf()).every((v) => v === 0)).toBe(true);
+    await expect(slide(page, 's01')).not.toHaveClass(/exploded/);
+  });
+
   test('2枚目(アジェンダ): 章を押すと、その章の最初のスライドへ飛ぶ', async ({ page }) => {
     const firsts = ['s02', 's04', 'sflow', 's09', 's11'];
     for (let k = 0; k < firsts.length; k++) {
@@ -411,6 +453,21 @@ test.describe('発表者ビューとの同期(BroadcastChannel daikin-deck)', ()
     await expectAt(deck, no('s02'));
     // 3Dのないスライドでは、回すボタンを出さない
     await expect(pres.locator('#rot')).toBeHidden();
+  });
+
+  test('発表者ビューの「中を見る」で、1枚目の室外機を分解・組み立てできる', async ({ context }) => {
+    const { deck, pres } = await openBoth(context, 1);
+    await presAt(pres, 1);
+    const btn = deck.locator('#s01 .explode');
+    const ctl = pres.locator('#ctl button', { hasText: '中を見る' });
+    await expect(ctl).toBeVisible();
+    await expect(ctl).not.toHaveClass(/\bon\b/);
+    await ctl.click();
+    await expect(btn).toHaveAttribute('aria-pressed', 'true');
+    await expect(pres.locator('#ctl button', { hasText: '中を見る' })).toHaveClass(/\bon\b/);
+    await pres.locator('#ctl button', { hasText: '中を見る' }).click();
+    await expect(btn).toHaveAttribute('aria-pressed', 'false');
+    await expectAt(deck, 1);
   });
 
   test('発表者ビューから3Dを回し、正面に戻せる', async ({ context }) => {
