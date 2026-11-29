@@ -3,7 +3,7 @@
 // 毎回同じだけ時間を進めてから撮る。これで毎回同じ絵になる。
 import { test, expect } from '@playwright/test';
 
-const SLIDES = 16;
+const SLIDES = 17;
 const START = new Date('2026-11-28T10:00:00+09:00');
 const STEP = 3000;   // 1枚ごとに進める時間(ミリ秒)。登場の演出とカメラの移動が終わる長さ
 
