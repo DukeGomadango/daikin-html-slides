@@ -1,6 +1,6 @@
 // ===== アジェンダ: 5つの章。押すとその章の最初のスライドへ飛ぶ =====
 import { gsap } from 'gsap';
-import { registerSlide, reduceMotion } from './deck.js';
+import { registerSlide, reduceMotion, jumpToChapter } from './deck.js';
 
 const slide = document.getElementById('agenda');
 const CHAPTERS = [
@@ -21,7 +21,7 @@ CHAPTERS.forEach((c, i) => {
   b.dataset.label = `${i + 1}. ${c.q}`;
   b.innerHTML = `<span class="dot">${i + 1}</span><span class="pages">${pages[0]}〜${pages[pages.length - 1]}枚目</span>
     <span class="q">${c.q}</span><span class="a">${c.a}</span>`;
-  b.addEventListener('click', () => { location.hash = `#${pages[0]}`; });
+  b.addEventListener('click', () => jumpToChapter(pages[0] - 1, b.querySelector('.q')));
   box.appendChild(b);
 });
 

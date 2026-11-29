@@ -103,3 +103,38 @@ body.small .chart-tip { font-size: 30px; }
 body.preview #disclaimer, body.preview #navbtns, body.preview #page, body.preview #progress, body.preview #rotate { display: none !important; }
 body.preview { pointer-events: none; }
 body.preview .slide { transition: none; }
+
+/* ===== ページ送りの遷移(View Transitions。js/deck.js が html に .vt を付けたときだけ) =====
+   発表の邪魔にならないよう控えめにする: 0.35秒、動きは進む向きに24pxだけ。
+   名前は「いま出ているスライド」1枚にだけ付ける(見えていないスライドも visibility: hidden で描かれてはいるので、全部に付けると名前が重なる)。
+   下の帯・ページ番号・注意書きは root に残り、動かない */
+html.vt .slide { transition: none; }            /* CSS のフェードと二重にしない */
+html.vt .slide.active { view-transition-name: slide; }
+html.vt #progress { view-transition-name: progress; }
+html.vt #page { view-transition-name: page-no; }
+::view-transition-group(*) { animation-duration: .35s; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
+html:active-view-transition-type(forward)::view-transition-old(slide) { animation: vt-fade-out .25s ease both, vt-slide-out .35s cubic-bezier(.2, .8, .2, 1) both; }
+html:active-view-transition-type(forward)::view-transition-new(slide) { animation: vt-fade-in .3s ease .05s both, vt-slide-in .35s cubic-bezier(.2, .8, .2, 1) both; }
+html:active-view-transition-type(back)::view-transition-old(slide) { animation: vt-fade-out .25s ease both, vt-slide-in-back-out .35s cubic-bezier(.2, .8, .2, 1) both; }
+html:active-view-transition-type(back)::view-transition-new(slide) { animation: vt-fade-in .3s ease .05s both, vt-slide-in-back .35s cubic-bezier(.2, .8, .2, 1) both; }
+
+/* アジェンダの章 → 飛び先の見出し。問いの文字が、見出しの位置へ縮みながら移る */
+#agenda .chapter .q { width: fit-content; }
+.kicker.vt-morph { width: fit-content; }
+::view-transition-group(chapter-q) { animation-duration: .6s; animation-timing-function: cubic-bezier(.4, 0, .2, 1); z-index: 1; }
+/* 問いと見出しは縦横の比が違うので、比を保ったまま箱に収め、左に寄せる(既定では幅に合わせて縦にはみ出し、見出しの下の文字に重なる) */
+::view-transition-old(chapter-q), ::view-transition-new(chapter-q) { height: 100%; object-fit: contain; object-position: left center; }
+::view-transition-old(chapter-q) { animation: vt-fade-out .45s ease-in both; }
+::view-transition-new(chapter-q) { animation: vt-fade-in .3s ease .28s both; }
+
+@keyframes vt-fade-in  { from { opacity: 0; } }
+@keyframes vt-fade-out { to   { opacity: 0; } }
+@keyframes vt-slide-in  { from { transform: translateX(24px); } }
+@keyframes vt-slide-out { to   { transform: translateX(-24px); } }
+@keyframes vt-slide-in-back     { from { transform: translateX(-24px); } }
+@keyframes vt-slide-in-back-out { to   { transform: translateX(24px); } }
+
+/* 念のため: 動きを減らす設定では、遷移が走っても動かさない(JS 側でも startViewTransition を呼ばない) */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
