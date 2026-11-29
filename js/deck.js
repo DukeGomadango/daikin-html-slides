@@ -1,5 +1,6 @@
 // ===== ページ送りの仕組み(全スライド共通) =====
 // 各スライドの演出は registerSlide('s01', { enter, leave }) で登録する。
+import { gsap } from 'gsap';
 
 const hooks = {};
 export function registerSlide(id, h) { hooks[id] = h; }
@@ -11,6 +12,20 @@ export const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').match
 
 // 発表者ビュー(presenter.html)と、同じブラウザの中でページ番号をやり取りする
 const channel = !isPreview && 'BroadcastChannel' in window ? new BroadcastChannel('daikin-deck') : null;
+
+// ページ送りの遷移(View Transitions)。使えないブラウザと動きを減らす設定(?preview を含む)では、今までどおり CSS のフェードで切り替える
+const canVT = !!document.startViewTransition && !reduceMotion;
+// 種類(types)を渡せるのは新しいブラウザだけ。渡せないときは関数だけ渡す(既定の交差フェードになる)
+const vtTypes = typeof ViewTransition !== 'undefined' && 'types' in ViewTransition.prototype;
+if (canVT) document.documentElement.classList.add('vt');
+
+// アジェンダの章を押したとき: 押した章の問い(el)を、飛び先の見出し(.kicker)へつないで動かす。
+// 履歴に残すため、移動は今までどおりハッシュで行い、hashchange → show で拾う
+let morphNext = null;
+export function jumpToChapter(i, el) {
+  morphNext = { i, el };
+  location.hash = `#${i + 1}`;
+}
 
 export function startDeck() {
   const deck = document.getElementById('deck');
@@ -35,17 +50,58 @@ export function startDeck() {
   addEventListener('resize', fit);
   fit();
 
-  function show(i) {
-    const next = Math.max(0, Math.min(slides.length - 1, i));
-    if (next === current) return;
-    const prev = slides[current];
+  // 実際に画面を書き換える。current(行き先)とは別に、いま描いているスライドを持つ。
+  // 遷移の途中で次へ送ると、前の遷移の書き換えと次の書き換えが続けて呼ばれるので、何度呼ばれても同じ結果になるようにする
+  let drawn = -1;
+  function render(i) {
+    if (i === drawn) return;
+    const prev = slides[drawn];
     if (prev) { prev.classList.remove('active'); hooks[prev.id]?.leave?.(prev); }
-    current = next;
-    const slide = slides[current];
+    drawn = i;
+    const slide = slides[i];
     slide.classList.add('active');
     hooks[slide.id]?.enter?.(slide);
-    document.getElementById('progress').style.width = `${((current + 1) / slides.length) * 100}%`;
-    document.getElementById('page').textContent = `${current + 1} / ${slides.length}`;
+    document.getElementById('progress').style.width = `${((i + 1) / slides.length) * 100}%`;
+    document.getElementById('page').textContent = `${i + 1} / ${slides.length}`;
+  }
+
+  function transition(update, types) {
+    const t = vtTypes ? document.startViewTransition({ update, types }) : document.startViewTransition(update);
+    // 遷移中に次へ送ると前の遷移は飛ばされ、ready が AbortError になる。書き換えは済んでいるので、エラーとして出さない
+    t.ready.catch(() => {});
+    return t;
+  }
+
+  function show(i) {
+    const next = Math.max(0, Math.min(slides.length - 1, i));
+    const morph = morphNext?.i === next ? morphNext.el : null;
+    morphNext = null;
+    if (next === current) return;
+    const first = current < 0;
+    const back = next < current;
+    current = next;
+    if (first || !canVT || document.visibilityState !== 'visible') {
+      render(next);
+    } else if (morph) {
+      // 章の問いと、飛び先の見出しに同じ名前を付ける(名前は文書の中で1つだけなので、終わったら外す)
+      const kicker = slides[next].querySelector('.kicker');
+      morph.style.viewTransitionName = 'chapter-q';
+      const t = transition(() => {
+        morph.style.viewTransitionName = '';
+        render(next);
+        if (kicker) {
+          kicker.classList.add('vt-morph');
+          kicker.style.viewTransitionName = 'chapter-q';
+          // 見出しは登場のアニメーションを飛ばし、最初から見えている状態で受け止める
+          gsap.killTweensOf(kicker);
+          gsap.set(kicker, { opacity: 1, y: 0 });
+        }
+      }, ['forward', 'chapter']);
+      const clear = () => { morph.style.viewTransitionName = ''; if (kicker) { kicker.style.viewTransitionName = ''; kicker.classList.remove('vt-morph'); } };
+      t.finished.then(clear, clear);
+    } else {
+      transition(() => render(next), [back ? 'back' : 'forward']);
+    }
     history.replaceState(null, '', `#${current + 1}`);
     channel?.postMessage({ type: 'at', i: current, n: slides.length });
     // 登場のアニメーションで見えてくるボタンがあるので、少し後にも送る
