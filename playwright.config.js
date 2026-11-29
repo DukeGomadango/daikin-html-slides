@@ -3,6 +3,9 @@
 // npm run test:visual:update   … 見た目を意図して変えたあと、基準の画像を撮り直す
 import { defineConfig } from '@playwright/test';
 
+// 5180番を別のサーバーが使っているときは TEST_PORT=5181 のように変える(そのサーバーを誤って開かないように)
+const PORT = Number(process.env.TEST_PORT) || 5180;
+
 export default defineConfig({
   testDir: 'tests',
   timeout: 180_000,
@@ -14,13 +17,13 @@ export default defineConfig({
     toHaveScreenshot: { maxDiffPixelRatio: 0.002, animations: 'disabled' },
   },
   use: {
-    baseURL: 'http://localhost:5180',
+    baseURL: `http://localhost:${PORT}`,
     reducedMotion: 'reduce',   // デッキ側でアニメーションを0秒にする
     locale: 'ja-JP',
   },
   webServer: {
-    command: 'npx serve -l 5180 .',
-    url: 'http://localhost:5180',
+    command: `npx serve -l ${PORT} .`,
+    url: `http://localhost:${PORT}`,
     reuseExistingServer: true,
   },
   projects: [

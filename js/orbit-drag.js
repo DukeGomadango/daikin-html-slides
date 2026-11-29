@@ -35,6 +35,8 @@ export function orbitDrag(canvas, { pitchMin = -0.35, pitchMax = 0.5, yawMax = I
   const base = new THREE.Vector3(), off = new THREE.Vector3(), sph = new THREE.Spherical();
   const api = {
     get dragged() { return moved > 6; },
+    // 今の回し具合(操作のテストが読むだけ。描画には使わない)
+    get angle() { return { yaw, pitch }; },
     // 毎フレーム: 慣性で少し回ってから止まる
     update(dt) {
       if (dragging || !vYaw) return;
