@@ -17,8 +17,9 @@ const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(34, 1920 / 1080, 0.1, 100);
 // 冷たい通路の端(+X側)から見下ろす。画面の右は -Z 方向なので、
 // 文字が左にある分、見る点を +Z にずらして部屋を右寄りに映す
-camera.position.set(10.8, 7.6, 3.9);
-const look = new THREE.Vector3(-0.6, 0.2, 2.6);
+// 外の室外機2台まで入るよう、同じ向きのまま少し引いて見る
+camera.position.set(14.22, 9.82, 3.99);
+const look = new THREE.Vector3(-0.6, 0.2, 2.3);
 
 scene.add(new THREE.HemisphereLight(0xe6f1ff, 0x6c7f95, 1.5));
 const sun = new THREE.DirectionalLight(0xffffff, 1.6);

@@ -20,7 +20,8 @@ renderer.toneMappingExposure = 1.0;
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(30, canvas.width / canvas.height, 0.1, 50);
 // 写真と同じく「正面と右側面」が見える角度から
-camera.position.set(3.0, 1.9, 4.9);
+// 上面のファンが見えるよう、少し上から見下ろす
+camera.position.set(2.9, 3.4, 4.5);
 const target = new THREE.Vector3(0, 0.78, 0);
 camera.lookAt(target);
 

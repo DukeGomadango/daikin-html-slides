@@ -77,7 +77,7 @@ const REGIONS = [
 ];
 const OTHER = { name: 'その他', v: 377943, prev: 333469 };
 const TOTAL = 5015036;
-const MAXH = 1.0;   // 長すぎると、裏側の柱が地球の後ろから突き出て見える
+const MAXH = 1.7;   // 地域の差が読める長さ。長すぎると、裏側の柱が地球の後ろから突き出て見える
 const barMat = new THREE.MeshStandardMaterial({ color: 0x0097e0, emissive: 0x0060a0, emissiveIntensity: 0.35, transparent: true });
 const bars = REGIONS.map((r, i) => {
   const h = (r.v / REGIONS[0].v) * MAXH;
@@ -235,8 +235,12 @@ function playArcs() {
 s05.querySelector('.replay').addEventListener('click', playArcs);
 
 /* ---------- スライドへの登録 ---------- */
+// 4枚目は柱を長くした分、少し引いて画面に収める(5枚目は元の距離)
+const CAM_Z = { s04: 11.8, s05: 10.5 };
 function mount(slide) {
   active = slide;
+  camera.position.z = CAM_Z[slide.id];
+  camera.lookAt(0, 0, 0);
   slide.querySelector('.globe-host').appendChild(canvas);
   gsap.fromTo(slide.querySelectorAll('.reveal'), { opacity: 0, y: 20 },
     { opacity: 1, y: 0, duration: reduceMotion ? 0 : 0.6, stagger: reduceMotion ? 0 : 0.08 });
@@ -258,6 +262,10 @@ registerSlide('s05', {
     mount(slide);
     home.visible = true;
     bars.forEach((b) => { b.material = dimMat; });
+    // 5枚目の柱は背景なので、4枚目で伸ばす前の長さに戻す(伸びていないときはそのまま)
+    bars.forEach((b) => {
+      if (b.scale.y > 0.001) gsap.to(b.scale, { y: b.userData.h / MAXH, duration: reduceMotion ? 0 : 0.6, overwrite: true });
+    });
     playArcs();
   },
   leave() { arcTl?.kill(); highlight(-1); },

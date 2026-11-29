@@ -74,7 +74,8 @@ const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(32, 1920 / 1080, 0.1, 100);
 const look = new THREE.Vector3();
 // 見出しが上にあるので、ラインが画面の下半分に来るよう、ラインより上の点を見る
-const OVERVIEW = { pos: new THREE.Vector3(0, 7.5, 16.5), look: new THREE.Vector3(0, 3.0, -1.0) };
+// 脚と床まで入るよう、少し上から見て、見る点を下げる
+const OVERVIEW = { pos: new THREE.Vector3(0, 9.0, 16.0), look: new THREE.Vector3(0, 2.4, -1.0) };
 camera.position.copy(OVERVIEW.pos);
 look.copy(OVERVIEW.look);
 
